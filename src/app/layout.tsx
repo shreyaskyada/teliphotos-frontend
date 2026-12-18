@@ -1,4 +1,3 @@
-import { AdSenseRenderer } from "@telephotos/components/AdSenseRenderer";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
@@ -101,7 +100,6 @@ export default function RootLayout({
         className={`font-sans antialiased bg-background`}
       >
         {children}
-        <AdSenseRenderer />
         <Analytics />
       </body>
     </html>

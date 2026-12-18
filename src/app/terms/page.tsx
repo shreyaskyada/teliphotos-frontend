@@ -8,7 +8,7 @@ export default function TermsOfService() {
 
       <main className="pt-32 pb-24 px-6 max-w-4xl mx-auto space-y-8">
         <h1 className="text-4xl font-bold text-white mb-6">Terms of Service</h1>
-        <p className="text-slate-400">Last updated: November 16, 2026</p>
+        <p className="text-slate-400">Last updated: December 18, 2026</p>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold text-white">1. Agreement to Terms</h2>
@@ -119,14 +119,10 @@ export default function TermsOfService() {
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold text-white">11. Advertising and Monetization</h2>
           <p className="text-slate-400 leading-relaxed">
-            The Service is free to use and is funded by advertising. We display:
+            The Service is free to use and is funded by advertising. We display <strong>banner ads from third-party advertising networks</strong> across the Service, including inside the gallery.
           </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li><strong>Google AdSense</strong> ads on our public pages.</li>
-            <li><strong>Banner ads from other third-party advertising networks</strong> across the Service, including inside the gallery.</li>
-          </ul>
           <p className="text-slate-400 leading-relaxed">
-            These are the only ways we make money from the Service. We do not sell your data, and ads are never based on the content of your photos. Advertising partners may use cookies as described in our <a href="/privacy" className="text-violet-400 hover:text-cyan-400 transition-colors underline">Privacy Policy</a>.
+            This is the only way we make money from the Service. We do not sell your data, and ads are never based on the content of your photos. Advertising partners may use cookies as described in our <a href="/privacy" className="text-violet-400 hover:text-cyan-400 transition-colors underline">Privacy Policy</a>.
           </p>
         </section>
 
