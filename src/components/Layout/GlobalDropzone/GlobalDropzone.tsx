@@ -35,6 +35,40 @@ const IDLE_STAGES = ["queued", "done", "error", "rejected"];
 const REFRESH_INTERVAL_MS = 3000;
 const MAX_VISIBLE_ROWS = 50;
 
+// Only formats Telegram accepts as photos (and every browser can preview)
+const ACCEPTED_TYPES = {
+  "image/jpeg": [".jpg", ".jpeg"],
+  "image/png": [".png"],
+  "image/gif": [".gif"],
+  "image/webp": [".webp"],
+};
+const UNSUPPORTED_TYPE_MESSAGE = "Only JPEG, PNG, GIF and WEBP are supported";
+
+// Telegram photo limits: width + height must not exceed 10000 px,
+// and the longer side can be at most 20× the shorter one
+const MAX_DIMENSION_SUM = 10000;
+const MAX_ASPECT_RATIO = 20;
+
+const readImageSize = (url: string) =>
+  new Promise<{ width: number; height: number }>((resolve, reject) => {
+    // window.Image, since `Image` here is next/image
+    const img = new window.Image();
+    img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
+    img.onerror = () => reject(new Error("Could not read image"));
+    img.src = url;
+  });
+
+const getDimensionError = (width: number, height: number): string | undefined => {
+  if (!width || !height) return "Could not read image size";
+  if (width + height > MAX_DIMENSION_SUM) {
+    return `Image too large (${width}×${height}); width + height must be ≤ ${MAX_DIMENSION_SUM}px`;
+  }
+  if (Math.max(width, height) / Math.min(width, height) > MAX_ASPECT_RATIO) {
+    return `Image too narrow (${width}×${height}); aspect ratio must be ≤ ${MAX_ASPECT_RATIO}:1`;
+  }
+  return undefined;
+};
+
 // Dock ordering: active first, then failures, then what's left to do, then finished
 const stagePriority = (stage: string) => {
   if (!IDLE_STAGES.includes(stage)) return 0;
@@ -148,60 +182,57 @@ function GlobalUploaderInner({
     // No channel is selected on /dashboard, so there is nowhere to upload to
     if (!STATIC_CHANNEL_ID) return;
 
-    const rejectedMapped: UploadFile[] = fileRejections.map(({ file, errors }) => ({
-      id: Math.random().toString(36).substring(2, 11),
+    const newId = () => Math.random().toString(36).substring(2, 11);
+    const rejected = (file: File, error: string): UploadFile => ({
+      id: newId(),
       file,
       channelId: STATIC_CHANNEL_ID,
       preview: "",
       progress: 0,
       stage: "rejected",
-      error: errors[0]?.message || "File type not supported",
-    }));
-
-    const mapped: UploadFile[] = acceptedFiles.map((file) => {
-      const isHeic =
-        file.name.toLowerCase().endsWith(".heic") ||
-        file.name.toLowerCase().endsWith(".heif");
-
-      return {
-        id: Math.random().toString(36).substring(2, 11),
-        file,
-        channelId: STATIC_CHANNEL_ID,
-        preview: isHeic ? "" : URL.createObjectURL(file), // Empty preview for HEIC initially
-        progress: 0,
-        // Started by the queue effect below, a few at a time
-        stage: "queued",
-      };
+      error,
     });
 
-    setFiles((prev) => [...mapped, ...rejectedMapped, ...prev]);
-  };
+    const rejectedByType: UploadFile[] = fileRejections.map(({ file, errors }) =>
+      rejected(
+        file,
+        errors[0]?.code === "file-invalid-type"
+          ? UNSUPPORTED_TYPE_MESSAGE
+          : errors[0]?.message || UNSUPPORTED_TYPE_MESSAGE
+      )
+    );
 
-  // HEIC previews are decoded in the browser, which is heavy — so it's done when a
-  // file starts uploading (a few at a time), not for every file in the drop at once
-  const loadHeicPreview = async (item: UploadFile) => {
-    try {
-      const heic2any = (await import("heic2any")).default;
-      const result = await heic2any({
-        blob: item.file,
-        toType: "image/jpeg",
-        quality: 0.8,
-      });
-      const blob = Array.isArray(result) ? result[0] : result;
-      const url = URL.createObjectURL(blob);
+    // Check dimensions before queueing; the preview URL doubles as the image source
+    const checked: UploadFile[] = await Promise.all(
+      acceptedFiles.map(async (file) => {
+        const preview = URL.createObjectURL(file);
+        let error: string | undefined;
+        try {
+          const { width, height } = await readImageSize(preview);
+          error = getDimensionError(width, height);
+        } catch {
+          error = "Could not read this image";
+        }
+        if (error) {
+          URL.revokeObjectURL(preview);
+          return rejected(file, error);
+        }
+        return {
+          id: newId(),
+          file,
+          channelId: STATIC_CHANNEL_ID,
+          preview,
+          progress: 0,
+          // Started by the queue effect below, a few at a time
+          stage: "queued",
+        };
+      })
+    );
 
-      setFiles((prev) =>
-        prev.map((p) => (p.id === item.id ? { ...p, preview: url } : p))
-      );
-    } catch (error) {
-      console.error("HEIC conversion failed:", error);
-      // Fall back to the raw file URL (renders in Safari, blank elsewhere)
-      setFiles((prev) =>
-        prev.map((p) =>
-          p.id === item.id ? { ...p, preview: URL.createObjectURL(item.file) } : p
-        )
-      );
-    }
+    const queued = checked.filter((f) => f.stage === "queued");
+    const rejectedBySize = checked.filter((f) => f.stage === "rejected");
+
+    setFiles((prev) => [...queued, ...rejectedBySize, ...rejectedByType, ...prev]);
   };
 
   // Upload queue: start queued files whenever a slot frees up, instead of
@@ -228,11 +259,8 @@ function GlobalUploaderInner({
           : p;
       })
     );
-    toStart.forEach((f) => {
-      uploadFile(f);
-      if (!f.preview) loadHeicPreview(f);
-    });
-    // uploadFile/loadHeicPreview only use stable setters and the item passed in
+    toStart.forEach((f) => uploadFile(f));
+    // uploadFile only uses stable setters and the item passed in
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [files]);
 
@@ -325,11 +353,7 @@ function GlobalUploaderInner({
     noKeyboard: true,
     disabled: !STATIC_CHANNEL_ID,
     onDrop: handleDrop,
-    accept: {
-      "image/*": [],
-      "image/heic": [],
-      "image/heif": [],
-    },
+    accept: ACCEPTED_TYPES,
   });
 
   // Register the file input with the upload context so the Header button can trigger it
