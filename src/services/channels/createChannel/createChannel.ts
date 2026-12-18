@@ -7,21 +7,19 @@ export interface CreateChannelRequest {
   description?: string;
 }
 
+// Matches the backend's `res.status(201).json({ message, channel })`
 export interface CreateChannelResponse {
-  success: boolean;
-  data: {
-    channel: {
-      _id: string;
-      channelId: string;
-      title: string;
-      description?: string;
-      phoneNumber: string;
-      createdAt: string;
-      updatedAt: string;
-      __v: number;
-    };
-  };
   message: string;
+  channel: {
+    _id: string;
+    channelId: string;
+    title: string;
+    description?: string;
+    phoneNumber: string;
+    createdAt: string;
+    updatedAt: string;
+    __v: number;
+  };
 }
 
 export const createChannel = async (

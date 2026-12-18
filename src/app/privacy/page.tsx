@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
 
       <main className="pt-32 pb-24 px-6 max-w-4xl mx-auto space-y-8">
         <h1 className="text-4xl font-bold text-white mb-6">Privacy Policy</h1>
-        <p className="text-slate-400">Last updated: November 16, 2026</p>
+        <p className="text-slate-400">Last updated: December 18, 2026</p>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold text-white">1. Introduction</h2>
@@ -85,7 +85,7 @@ export default function PrivacyPolicy() {
           <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
             <li><strong>Telegram:</strong> We use Telegram&apos;s API to log you in and to store and retrieve the media in your channels. Your use of Telegram is subject to <a href="https://telegram.org/privacy" className="text-violet-400 hover:text-cyan-400 transition-colors underline" target="_blank" rel="noopener noreferrer">Telegram&apos;s Privacy Policy</a>.</li>
             <li><strong>Infrastructure providers:</strong> We use hosting, database, job-queue, and storage providers (including Cloudflare for temporary thumbnail storage and Vercel for website hosting and analytics) to operate the Service. They process data on our behalf and may store it outside your country.</li>
-            <li><strong>Advertising partners:</strong> Google AdSense and other third-party advertising networks display ads on the Service (see Section 7). We never share your photos, videos, or Telegram session with advertising partners.</li>
+            <li><strong>Advertising partners:</strong> Third-party advertising networks display banner ads on the Service (see Section 7). We never share your photos, videos, or Telegram session with advertising partners.</li>
             <li><strong>Legal requirements:</strong> We may disclose information if required by law, or to protect the rights, safety, and security of our users, the public, or the Service.</li>
           </ul>
         </section>
@@ -93,11 +93,11 @@ export default function PrivacyPolicy() {
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold text-white">7. Advertising, Cookies and Tracking</h2>
           <p className="text-slate-400 leading-relaxed">
-            Telephotos is free because it shows advertisements. Google AdSense ads appear on our public pages, and banner ads from other third-party advertising networks may appear across the Service, including inside the gallery. Ads are never based on the content of your photos.
+            Telephotos is free because it shows advertisements. Banner ads from third-party advertising networks may appear across the Service, including inside the gallery. Ads are never based on the content of your photos.
           </p>
           <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
             <li><strong>Essential Storage:</strong> Required for the Service to function, such as the authentication tokens that keep you logged in.</li>
-            <li><strong>Advertising Cookies:</strong> Third-party vendors, including Google, use cookies and similar technologies to serve ads based on your prior visits to this and other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads based on your visits. You can opt out of personalized advertising from Google at <a href="https://www.google.com/settings/ads" className="text-violet-400 hover:text-cyan-400 transition-colors underline" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, and from many other vendors at <a href="https://www.aboutads.info/choices" className="text-violet-400 hover:text-cyan-400 transition-colors underline" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.</li>
+            <li><strong>Advertising Cookies:</strong> Third-party advertising networks may use cookies and similar technologies to serve ads based on your prior visits to this and other websites. You can opt out of personalized advertising from many vendors at <a href="https://www.aboutads.info/choices" className="text-violet-400 hover:text-cyan-400 transition-colors underline" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.</li>
             <li><strong>Analytics:</strong> We use Vercel Web Analytics to count page views. It does not use cookies.</li>
           </ul>
           <p className="text-slate-400 leading-relaxed">

@@ -1,7 +1,8 @@
 "use client";
 
-import { getPhotoStreamURL, getPhotoVideoThumbnailURL, getVideoStreamURL } from "@telephotos/services/media";
+import { getFullPhotoURL, getPhotoVideoThumbnailURL, getVideoStreamURL } from "@telephotos/services/media";
 import { Button } from "@telephotos/ui";
+import { CONFIG } from "@telephotos/utils/config";
 import {
     ArrowLeft,
     ArrowRight,
@@ -70,7 +71,7 @@ const MediaViewer = ({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
-  const [showAd, setShowAd] = useState(true);
+  const [showAd, setShowAd] = useState(CONFIG.ADS_ENABLED);
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Auto-hide controls
@@ -286,7 +287,10 @@ const MediaViewer = ({
           onTouchEnd={handleTouchEnd}
         >
           {current?.kind === "photo" ? (
-            <div className="relative">
+            // Both images fill the same full-screen box and letterbox with object-contain, so
+            // swapping the thumbnail for the full image never shifts the layout, even when the
+            // real dimensions differ from the ones Telegram reported
+            <div className="relative w-full h-full">
               {/* Blurred thumbnail preview */}
               {!isLoaded && (
                 <Image
@@ -295,9 +299,9 @@ const MediaViewer = ({
                     current.messageId
                   )}
                   alt="Photo preview"
-                  width={current.width || 1600}
-                  height={current.height || 1200}
-                  className="max-h-[100vh] max-w-[100vw] object-contain select-none absolute inset-0"
+                  fill
+                  sizes="100vw"
+                  className="object-contain select-none"
                   style={{
                     ...mediaTransform,
                     // filter: "blur(20px)",
@@ -315,11 +319,11 @@ const MediaViewer = ({
               {/* Main high-quality image */}
               <Image
                 ref={mediaRef as unknown as React.RefObject<HTMLImageElement>}
-                src={getPhotoStreamURL(channelId as string, current.messageId)}
+                src={getFullPhotoURL(channelId as string, current.messageId)}
                 alt="Photo"
-                width={current.width || 1600}
-                height={current.height || 1200}
-                className="max-h-[100vh] max-w-[100vw] object-contain select-none"
+                fill
+                sizes="100vw"
+                className="object-contain select-none"
                 style={{
                   ...mediaTransform,
                   transition: isLoaded ? "transform 0.2s ease-out" : undefined,
