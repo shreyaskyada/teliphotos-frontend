@@ -13,6 +13,12 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { io } from "socket.io-client";
+import {
+  createLimiter,
+  makeThumbnail,
+  readImageSizeByDecoding,
+  readImageSizeFromHeader,
+} from "./imageFiles";
 import { UploadProvider, useUpload } from "./UploadContext";
 
 interface UploadFile {
@@ -21,7 +27,7 @@ interface UploadFile {
   channelId: string;
   preview: string;
   progress: number;
-  stage: "queued" | "uploading" | "telegram" | "done" | "error" | "converting" | "processing" | "rejected" | string;
+  stage: "checking" | "queued" | "uploading" | "telegram" | "done" | "error" | "converting" | "processing" | "rejected" | string;
   controller?: AbortController;
   error?: string;
 }
@@ -30,7 +36,7 @@ interface UploadFile {
 // keeps one file transferring while two are processed — more only piles up on the server
 const MAX_PARALLEL_UPLOADS = 3;
 // Stages in which a file holds no upload slot
-const IDLE_STAGES = ["queued", "done", "error", "rejected"];
+const IDLE_STAGES = ["checking", "queued", "done", "error", "rejected"];
 // At most one gallery refresh per channel per interval while uploads keep completing
 const REFRESH_INTERVAL_MS = 3000;
 const MAX_VISIBLE_ROWS = 50;
@@ -49,14 +55,13 @@ const UNSUPPORTED_TYPE_MESSAGE = "Only JPEG, PNG, GIF and WEBP are supported";
 const MAX_DIMENSION_SUM = 10000;
 const MAX_ASPECT_RATIO = 20;
 
-const readImageSize = (url: string) =>
-  new Promise<{ width: number; height: number }>((resolve, reject) => {
-    // window.Image, since `Image` here is next/image
-    const img = new window.Image();
-    img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
-    img.onerror = () => reject(new Error("Could not read image"));
-    img.src = url;
-  });
+// Decoding a full-size phone photo takes ~48 MB; decode one at a time so a big
+// selection doesn't run a mobile browser out of memory
+const limitDecoding = createLimiter(1);
+
+const readImageSize = async (file: File) =>
+  (await readImageSizeFromHeader(file)) ??
+  (await limitDecoding(() => readImageSizeByDecoding(file)));
 
 const getDimensionError = (width: number, height: number): string | undefined => {
   if (!width || !height) return "Could not read image size";
@@ -74,7 +79,7 @@ const stagePriority = (stage: string) => {
   if (!IDLE_STAGES.includes(stage)) return 0;
   if (stage === "error") return 1;
   if (stage === "rejected") return 2;
-  if (stage === "queued") return 3;
+  if (stage === "queued" || stage === "checking") return 3;
   return 4;
 };
 
@@ -86,28 +91,35 @@ function GlobalUploaderInner({
   children: React.ReactNode;
 }) {
   const [files, setFiles] = useState<UploadFile[]>([]);
+  // Lets async work (thumbnails) check whether a file was cancelled meanwhile
+  const filesRef = useRef(files);
+  filesRef.current = files;
   const [isCollapsed, setIsCollapsed] = useState(false);
   const { channelId } = useParams();
   const queryClient = useQueryClient();
   const STATIC_CHANNEL_ID = channelId as string;
   const { registerInputRef } = useUpload();
   const refreshTimersRef = useRef<Map<string, NodeJS.Timeout>>(new Map());
+  const lastRefreshRef = useRef<Map<string, number>>(new Map());
 
   // Upload responses carry raw Telegram `Updates` objects, not the message shape
   // the content API returns, so refetch the newest page instead of patching the cache.
-  // Throttled (not debounced) so a long batch still shows progress in the gallery,
+  // Throttled (not debounced) so a long batch still shows progress in the gallery:
+  // the first completion refreshes right away, later ones at most once per interval,
   // and every completion during the wait is picked up by the pending refresh.
   const scheduleChannelRefresh = useCallback((targetChannelId: string) => {
     const timers = refreshTimersRef.current;
     if (timers.has(targetChannelId)) return;
+    const sinceLast = Date.now() - (lastRefreshRef.current.get(targetChannelId) ?? 0);
     timers.set(
       targetChannelId,
       setTimeout(() => {
         timers.delete(targetChannelId);
+        lastRefreshRef.current.set(targetChannelId, Date.now());
         refreshChannelFirstPage(queryClient, targetChannelId).catch((error) =>
           console.error("Failed to refresh channel content:", error)
         );
-      }, REFRESH_INTERVAL_MS)
+      }, Math.max(0, REFRESH_INTERVAL_MS - sinceLast))
     );
   }, [queryClient]);
 
@@ -202,37 +214,58 @@ function GlobalUploaderInner({
       )
     );
 
-    // Check dimensions before queueing; the preview URL doubles as the image source
-    const checked: UploadFile[] = await Promise.all(
-      acceptedFiles.map(async (file) => {
-        const preview = URL.createObjectURL(file);
-        let error: string | undefined;
-        try {
-          const { width, height } = await readImageSize(preview);
-          error = getDimensionError(width, height);
-        } catch {
-          error = "Could not read this image";
-        }
-        if (error) {
+    // Show the dock right away; the size check and thumbnail happen per file afterwards
+    const checking: UploadFile[] = acceptedFiles.map((file) => ({
+      id: newId(),
+      file,
+      channelId: STATIC_CHANNEL_ID,
+      preview: "",
+      progress: 0,
+      stage: "checking",
+    }));
+
+    setFiles((prev) => [...checking, ...rejectedByType, ...prev]);
+
+    const isStillListed = (id: string) => filesRef.current.some((p) => p.id === id);
+
+    checking.forEach(async (item) => {
+      // Reads only the file header, so uploads can start without decoding anything
+      let error: string | undefined;
+      try {
+        const { width, height } = await readImageSize(item.file);
+        error = getDimensionError(width, height);
+      } catch {
+        error = "Could not read this image";
+      }
+
+      // No-op if the file was cancelled meanwhile
+      setFiles((prev) =>
+        prev.map((p) =>
+          p.id === item.id && p.stage === "checking"
+            ? error
+              ? { ...p, stage: "rejected", error }
+              : // Started by the queue effect below, a few at a time
+                { ...p, stage: "queued" }
+            : p
+        )
+      );
+      if (error) return;
+
+      // Small thumbnails, one photo decoded at a time
+      try {
+        const preview = await limitDecoding(async () =>
+          isStillListed(item.id) ? makeThumbnail(item.file) : ""
+        );
+        if (!preview) return;
+        if (!isStillListed(item.id)) {
           URL.revokeObjectURL(preview);
-          return rejected(file, error);
+          return;
         }
-        return {
-          id: newId(),
-          file,
-          channelId: STATIC_CHANNEL_ID,
-          preview,
-          progress: 0,
-          // Started by the queue effect below, a few at a time
-          stage: "queued",
-        };
-      })
-    );
-
-    const queued = checked.filter((f) => f.stage === "queued");
-    const rejectedBySize = checked.filter((f) => f.stage === "rejected");
-
-    setFiles((prev) => [...queued, ...rejectedBySize, ...rejectedByType, ...prev]);
+        setFiles((prev) => prev.map((p) => (p.id === item.id ? { ...p, preview } : p)));
+      } catch {
+        // No thumbnail; the row keeps its placeholder
+      }
+    });
   };
 
   // Upload queue: start queued files whenever a slot frees up, instead of
@@ -363,7 +396,7 @@ function GlobalUploaderInner({
   }, [registerInputRef]);
 
   return (
-    <div {...getRootProps()} className="relative min-h-screen">
+    <div {...getRootProps()} className="relative min-h-dvh">
       <input {...getInputProps()} ref={fileInputRef} />
 
       {/* Drag overlay */}
@@ -396,7 +429,7 @@ function GlobalUploaderInner({
           >
             {/* Header */}
             <div 
-              className="flex justify-between items-center px-6 py-4 border-b border-white/5 bg-white/5 cursor-pointer select-none"
+              className="shrink-0 flex justify-between items-center px-6 py-4 border-b border-white/5 bg-white/5 cursor-pointer select-none"
               onClick={() => setIsCollapsed(c => !c)}
             >
               <div className="flex items-center gap-2.5">
@@ -456,9 +489,11 @@ function GlobalUploaderInner({
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.25, ease: "easeInOut" }}
                   style={{ overflow: "hidden" }}
+                  // Shrinks to fit the dock's max height, so the footer button is never cut off
+                  className="flex flex-col min-h-0"
                 >
-                  {/* List */}
-                  <div className="flex-1 overflow-y-auto p-4 space-y-3 scrollbar-none max-h-[55vh]">
+                  {/* List: takes whatever height is left and scrolls */}
+                  <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 scrollbar-none">
                     <AnimatePresence initial={false}>
                       {visibleFiles.map((f) => (
                         <motion.div
@@ -505,7 +540,7 @@ function GlobalUploaderInner({
                           </div>
                         )}
 
-                        {f.stage === "queued" && (
+                        {(f.stage === "queued" || f.stage === "checking") && (
                           <span className="text-white/40 text-[11px] font-medium">Waiting…</span>
                         )}
 
@@ -563,7 +598,7 @@ function GlobalUploaderInner({
                   </div>
 
                   {files.every(f => f.stage === 'done') && (
-                    <div className="p-4 bg-white/5 border-t border-white/5">
+                    <div className="shrink-0 p-4 bg-white/5 border-t border-white/5">
                       <button
                         onClick={handleClearAll}
                         className="w-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold py-3 rounded-xl shadow-lg transition-all active:scale-[0.98]"
