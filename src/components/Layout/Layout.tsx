@@ -21,7 +21,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <QueryClientProvider client={queryClient}>
       <GlobalDropzone>
-        <div className="h-screen flex flex-col">
+        {/* dvh = the visible height; 100vh on mobile Safari includes the hidden toolbar area, which let the page scroll and slide the sub-header under the header */}
+        <div className="h-dvh flex flex-col overflow-hidden">
           <Header
             onToggleMenu={handleToggleSidebar}
             isSidebarOpen={isSidebarOpen}
