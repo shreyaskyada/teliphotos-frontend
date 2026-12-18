@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Skeleton } from "@telephotos/ui";
+import { CONFIG } from "@telephotos/utils/config";
 import { Trash2, Upload, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import AdBanner300x250 from "../../components/AdBanner300x250";
@@ -112,8 +113,8 @@ const ChannelContent = () => {
       });
       currentTop += row.rowHeight + spacing;
 
-      // After every N-th row, reserve space for an ad
-      if ((rowIndex + 1) % AD_EVERY_N_ROWS === 0) {
+      // After every N-th row, reserve space for an ad (no gaps when ads are off)
+      if (CONFIG.ADS_ENABLED && (rowIndex + 1) % AD_EVERY_N_ROWS === 0) {
         adPositions.push({ top: currentTop, height: adHeight });
         currentTop += adHeight;
       }

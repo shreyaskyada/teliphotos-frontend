@@ -2,6 +2,7 @@
 
 import { getFullPhotoURL, getPhotoVideoThumbnailURL, getVideoStreamURL } from "@telephotos/services/media";
 import { Button } from "@telephotos/ui";
+import { CONFIG } from "@telephotos/utils/config";
 import {
     ArrowLeft,
     ArrowRight,
@@ -70,7 +71,7 @@ const MediaViewer = ({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
-  const [showAd, setShowAd] = useState(true);
+  const [showAd, setShowAd] = useState(CONFIG.ADS_ENABLED);
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Auto-hide controls
