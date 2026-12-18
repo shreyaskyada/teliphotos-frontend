@@ -29,33 +29,40 @@ const DeleteChannelDialog: React.FC<DeleteChannelDialogProps> = ({
           </div>
           
           <div className="space-y-2 text-center">
-            <DialogTitle className="text-xl font-semibold text-foreground">
-              Delete Channel?
+            <DialogTitle className="text-xl font-semibold text-foreground break-words">
+              Delete &quot;{channelName}&quot;?
             </DialogTitle>
-            <p className="text-sm text-muted-foreground text-center max-w-[280px]">
-              Are you sure you want to delete <span className="font-medium text-foreground">"{channelName}"</span>? This action cannot be undone.
-            </p>
           </div>
+
+          {/* The backend deletes the channel on Telegram itself, not just in this app */}
+          <p className="w-full rounded-xl border border-destructive/25 bg-destructive/10 px-4 py-3 text-sm text-center text-foreground/90 leading-relaxed">
+            All its photos will be permanently deleted{" "}
+            <span className="font-semibold text-destructive">from Telegram too</span>.
+            <br />
+            This can&apos;t be undone.
+          </p>
         </div>
 
         <DialogFooter className="grid grid-cols-2 gap-3 sm:gap-3">
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
+            size="lg"
             onClick={handleClose}
             disabled={isDeletingChannel}
-            className="w-full text-muted-foreground hover:text-foreground hover:bg-muted"
+            className="w-full bg-transparent border-border text-foreground hover:bg-muted"
           >
             Cancel
           </Button>
           <Button
             type="button"
             variant="delete"
+            size="lg"
             onClick={handleDelete}
             loading={isDeletingChannel}
-            className="w-full bg-destructive text-destructive-foreground hover:bg-destructive/90 rounded-full"
+            className="w-full"
           >
-            Delete
+            Delete channel
           </Button>
         </DialogFooter>
       </DialogContent>
