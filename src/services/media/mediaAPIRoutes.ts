@@ -1,8 +1,7 @@
-export const getPhotoVideoThumbnailURL = (
-  channelId: string,
-  messageId: string
-) =>
-  `${process.env.NEXT_PUBLIC_R2_PUBLIC_BASE}/${channelId}/${messageId}_thumb.jpg`;
+// Public r2.dev access is disabled on the thumbnail bucket (thumbnails of private photos
+// must not be publicly readable), so previews go through the authenticated stream endpoint
+export const getPhotoVideoThumbnailURL = (channelId: string, messageId: string) =>
+  getPhotoStreamURL(channelId, messageId);
 
 // Read in the browser only — the stream endpoint authenticates via the ?token= query param
 const getAccessToken = (): string => {
@@ -21,5 +20,9 @@ const getAccessToken = (): string => {
 export const getPhotoStreamURL = (channelId: string, messageId: string) =>
   `${process.env.NEXT_PUBLIC_BASE_BACKEND_URL}/channels/stream/photos/${channelId}/${messageId}?token=${getAccessToken()}`;
 
-export const getVideoStreamURL = (channelId: string, messageId: string) =>
+// Full-resolution image for the media viewer (the photo stream URL serves a small thumbnail)
+export const getFullPhotoURL = (channelId: string, messageId: string) =>
+  `${getPhotoStreamURL(channelId, messageId)}&size=full`;
+
+export const getVideoStreamURL =(channelId: string, messageId: string) =>
   `${process.env.NEXT_PUBLIC_BASE_BACKEND_URL}/videos/stream/${channelId}/${messageId}?token=${getAccessToken()}`;
