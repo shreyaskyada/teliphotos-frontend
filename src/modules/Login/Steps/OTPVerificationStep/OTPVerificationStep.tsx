@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@telephotos/ui";
-import { MessageSquare, RefreshCw } from "lucide-react";
+import { Loader2, MessageSquare, RefreshCw } from "lucide-react";
 import React from "react";
 import { useOTPVerificationStep } from "./useOTPVerificationStep";
 
@@ -12,10 +12,9 @@ const OtpVerificationStep: React.FC<{ isActive: boolean }> = ({ isActive }) => {
     isResending,
     error,
     countdown,
-    otpRefs,
+    otpInputRef,
     handleOtpChange,
-    handleOtpKeyDown,
-    handleOtpPaste,
+    handleOtpSubmit,
     handleResendCode,
     phoneNumber,
   } = useOTPVerificationStep(isActive);
@@ -30,53 +29,58 @@ const OtpVerificationStep: React.FC<{ isActive: boolean }> = ({ isActive }) => {
           Check your Telegram
         </h2>
         <p className="text-sm text-slate-300 mb-1">
-          We've sent a 5-digit code to your Telegram account
+          We've sent a login code to your Telegram account
         </p>
         <p className="text-sm text-slate-400">Code sent to {phoneNumber}</p>
       </div>
 
       <div className="space-y-4">
-        {/* OTP Inputs */}
-        <div className="space-y-2">
-          <label className="block text-sm font-medium text-slate-200 text-center">
-            Verification Code
-          </label>
-          <div className="flex justify-center gap-2 sm:gap-3">
-            {otpCode.map((digit, index) => (
-              <input
-                key={index}
-                ref={(el) => {
-                  otpRefs.current[index] = el;
-                }}
-                type="text"
-                value={digit}
-                onChange={(e) => handleOtpChange(index, e.target.value)}
-                onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                onPaste={handleOtpPaste}
-                className={`w-10 h-12 sm:w-12 sm:h-12 text-center bg-white/5 border rounded-2xl focus:ring-2 focus:ring-violet-500/50 focus:border-violet-500/50 text-xl font-bold text-white transition-all duration-300 ${
-                  digit
+        <form onSubmit={handleOtpSubmit} className="space-y-4">
+          <div className="space-y-2">
+            <label
+              htmlFor="otp-code"
+              className="block text-sm font-medium text-slate-200 text-center"
+            >
+              Verification Code
+            </label>
+            <input
+              id="otp-code"
+              ref={otpInputRef}
+              type="text"
+              value={otpCode}
+              onChange={(e) => handleOtpChange(e.target.value)}
+              placeholder="Enter code"
+              autoComplete="one-time-code"
+              inputMode="numeric"
+              className={`w-full h-12 px-4 text-center bg-white/5 border rounded-2xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-500/50 text-xl font-bold tracking-[0.4em] text-white placeholder:text-slate-500 placeholder:tracking-normal placeholder:font-normal placeholder:text-base transition-all duration-300 ${
+                error
+                  ? "border-red-400/50"
+                  : otpCode
                     ? "border-violet-500/50 bg-violet-500/10"
                     : "border-white/10"
-                } ${error ? "border-red-400/50" : ""}`}
-                maxLength={1}
-                inputMode="numeric"
-              />
-            ))}
+              }`}
+            />
+            {error && (
+              <p className="text-sm text-red-400 text-center mt-2">{error}</p>
+            )}
           </div>
-          {error && (
-            <p className="text-sm text-red-400 text-center mt-2">{error}</p>
-          )}
-        </div>
 
-        {/* Auto-submit indicator */}
-        {otpCode.every((digit) => digit !== "") && !isLoading && (
-          <div className="text-center">
-            <div className="inline-flex items-center space-x-2 text-sm text-violet-400">
-              <div className="w-4 h-4 border-2 border-violet-400/30 border-t-violet-400 rounded-full animate-spin"></div>
-              <span>Verifying automatically...</span>
-            </div>
-          </div>
-        )}
+          <Button
+            variant="gradient"
+            className="space-x-3 py-4 px-6 w-full"
+            type="submit"
+            disabled={isLoading || !otpCode}
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin" />
+                <span>Verifying...</span>
+              </>
+            ) : (
+              <span>Verify</span>
+            )}
+          </Button>
+        </form>
 
         {/* Resend Code & Back Button */}
         <div className="text-center space-y-3">
