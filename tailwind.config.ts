@@ -29,6 +29,8 @@ export default {
       },
       colors: {
         background: "hsl(var(--background))",
+        shell: "hsl(var(--shell))",
+        panel: "hsl(var(--panel))",
         foreground: "hsl(var(--foreground))",
         card: {
           DEFAULT: "hsl(var(--card))",

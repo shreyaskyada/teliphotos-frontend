@@ -7,12 +7,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@telephotos/ui";
 import { Skeleton } from "@telephotos/ui/Skeleton";
-import { ChevronLeftIcon, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import useUserProfile from "./useUserProfile";
 
@@ -29,41 +28,44 @@ const UserProfile: React.FC = () => {
   };
 
   if (isLoading) {
-    return (
-      <div className="flex gap-2 items-center">
-        <Skeleton className="rounded-full size-10" />
-        <div className="flex flex-col gap-1.5">
-          <Skeleton className="h-[14px] w-[100px]" />
-          <Skeleton className="h-[12px] w-[50px]" />
-        </div>
-      </div>
-    );
+    return <Skeleton className="size-9 rounded-full" />;
   }
+
+  // lastName (and username) are optional on Telegram accounts
+  const fullName = [data?.firstName, data?.lastName].filter(Boolean).join(" ");
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button type="button" aria-label="Open profile menu" className="flex items-center space-x-2 focus:outline-none text-">
-          <Avatar name={`${data?.firstName} ${data?.lastName}`} />
-
-          <div className="flex  flex-col items-start">
-            <span className="hidden md:inline text-sm text-nowrap font-bold">
-              {data?.firstName} {data?.lastName}
-            </span>
-            <span className="hidden md:inline text-xs font-medium text-nowrap">
-              {data?.username}
-            </span>
-          </div>
-
-          <ChevronLeftIcon className="-rotate-90" />
+        <button
+          type="button"
+          aria-label="Open account menu"
+          className="rounded-full p-0.5 ring-2 ring-transparent transition-shadow hover:ring-foreground/10 focus-visible:outline-none focus-visible:ring-primary/60 data-[state=open]:ring-foreground/15"
+        >
+          <Avatar name={fullName} size="sm" className="h-9 w-9 hover:scale-100 active:scale-100" />
         </button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent className="w-48 bg-slate-900 border border-white/10">
-        <DropdownMenuLabel>My Account</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-red-400 hover:bg-white/10">
-          <LogOut className="w-4 h-4 mr-2" /> Logout
+      <DropdownMenuContent
+        align="end"
+        sideOffset={8}
+        className="w-64 max-h-none rounded-2xl border-foreground/10 bg-popover p-1.5 shadow-2xl shadow-black/50"
+      >
+        <div className="flex items-center gap-3 px-2.5 py-2.5">
+          <Avatar name={fullName} size="md" className="hover:scale-100 active:scale-100" />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-foreground">{fullName}</p>
+            {data?.username && (
+              <p className="truncate text-xs text-foreground/50">@{data.username}</p>
+            )}
+          </div>
+        </div>
+        <DropdownMenuSeparator className="mx-0 bg-foreground/[0.08]" />
+        <DropdownMenuItem
+          onClick={handleLogout}
+          className="gap-2.5 rounded-xl px-2.5 py-2 text-red-400 hover:bg-red-500/10 focus:bg-red-500/10"
+        >
+          <LogOut className="h-4 w-4" aria-hidden="true" /> Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

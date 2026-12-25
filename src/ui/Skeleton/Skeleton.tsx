@@ -26,7 +26,7 @@ function Skeleton({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-md bg-gray-200 dark:bg-slate-800",
+        "relative overflow-hidden rounded-md bg-gray-200 dark:bg-white/[0.06]",
         className
       )}
       aria-label={ariaLabel}
@@ -39,7 +39,7 @@ function Skeleton({
       {...props}
     >
       <div
-        className="animate-shimmer absolute inset-0 bg-gradient-to-r from-transparent via-gray-300 to-transparent dark:via-slate-700"
+        className="animate-shimmer absolute inset-0 bg-gradient-to-r from-transparent via-gray-300 to-transparent dark:via-white/[0.05]"
         aria-hidden="true"
         role="presentation"
       />

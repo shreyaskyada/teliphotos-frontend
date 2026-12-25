@@ -1,7 +1,7 @@
 "use client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { CONFIG } from "@telephotos/utils/config";
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import AdBanner160x600 from "../AdBanner160x600";
 import { GlobalDropzone } from "./GlobalDropzone";
 import { Header } from "./Header";
@@ -18,42 +18,46 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     setIsSidebarOpen((prev) => !prev);
   };
 
+  const closeSidebar = useCallback(() => setIsSidebarOpen(false), []);
+
+  // Escape closes the mobile drawer
+  useEffect(() => {
+    if (!isSidebarOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeSidebar();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isSidebarOpen, closeSidebar]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <GlobalDropzone>
         {/* dvh = the visible height; 100vh on mobile Safari includes the hidden toolbar area, which let the page scroll and slide the sub-header under the header */}
-        <div className="h-dvh flex flex-col overflow-hidden">
+        <div className="h-dvh flex flex-col overflow-hidden bg-shell">
           <Header
             onToggleMenu={handleToggleSidebar}
             isSidebarOpen={isSidebarOpen}
           />
-          <section className="flex flex-1 overflow-hidden">
+          <div className="flex flex-1 min-h-0 overflow-hidden">
             {/* Left: Channel Sidebar */}
-            <section className="h-full">
-              <Sidebar sidebarOpen={isSidebarOpen} />
-            </section>
+            <Sidebar sidebarOpen={isSidebarOpen} onClose={closeSidebar} />
 
-            {/* Centre: Main content (photo grid) */}
-            <section className="flex-1 overflow-auto min-h-0">
-              {children}
-            </section>
+            {/* Centre: Main content, framed as a raised panel on large screens */}
+            <main className="flex-1 min-w-0 min-h-0 lg:pr-3 lg:pb-3">
+              <div className="h-full overflow-auto bg-panel lg:rounded-2xl lg:border lg:border-foreground/[0.06]">
+                {children}
+              </div>
+            </main>
 
             {/* Right: Ad sidebar — hidden on mobile, visible on large screens */}
             {CONFIG.ADS_ENABLED && (
               <aside
                 aria-label="Advertisement sidebar"
-                className="hidden xl:flex flex-col items-center py-6 px-2 gap-4 border-l border-border/40 bg-background/50 shrink-0"
+                className="hidden xl:flex flex-col items-center pt-2 pb-3 pr-3 gap-3 shrink-0"
                 style={{ width: 184 }}
               >
-                <span
-                  style={{
-                    fontSize: 9,
-                    color: "rgba(255,255,255,0.2)",
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
-                    userSelect: "none",
-                  }}
-                >
+                <span className="select-none text-[9px] uppercase tracking-[0.1em] text-foreground/25">
                   Advertisement
                 </span>
                 <div className="sticky top-6 w-full px-2">
@@ -61,7 +65,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 </div>
               </aside>
             )}
-          </section>
+          </div>
         </div>
       </GlobalDropzone>
     </QueryClientProvider>

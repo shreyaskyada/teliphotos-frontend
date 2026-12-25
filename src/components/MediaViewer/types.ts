@@ -8,14 +8,10 @@ export type MediaItem = {
   durationSec?: number;
   fileName?: string;
   sizeBytes?: number | string;
+  /** Upload time, Unix seconds */
   createdAt?: number;
   fileSize?: string;
 };
-
-export type FetchHQUrl = (args: {
-  channelId: string | number;
-  messageId: string | number;
-}) => Promise<string | undefined>;
 
 export type MediaViewerProps = {
   items: MediaItem[];
@@ -23,25 +19,16 @@ export type MediaViewerProps = {
   channelId: string | number;
   isOpen: boolean;
   onClose: () => void;
-  onDownload?: (item: MediaItem) => void;
-  onShare?: (item: MediaItem) => void;
-  onDelete?: (item: MediaItem) => void;
+  /** Total photos in the channel (items may only be the loaded part) */
+  total?: number;
+  /** Called whenever the viewer moves to another photo */
+  onIndexChange?: (index: number) => void;
+  /** Called when the viewer gets close to the last loaded photo, to load more */
+  onNearEnd?: () => void;
 };
 
-export type ZoomState = {
+export type Zoom = {
   scale: number;
-  translateX: number;
-  translateY: number;
-  isZooming: boolean;
-};
-
-export type GestureState = {
-  startX: number;
-  startY: number;
-  lastX: number;
-  lastY: number;
-  isDragging: boolean;
-  isZooming: boolean;
-  initialDistance: number;
-  initialScale: number;
+  x: number;
+  y: number;
 };

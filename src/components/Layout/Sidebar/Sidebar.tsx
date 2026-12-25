@@ -18,9 +18,17 @@ export type SidebarFilterType = "all" | "photos";
 
 export interface SidebarProps {
   sidebarOpen: boolean;
+  /** Closes the mobile drawer */
+  onClose: () => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
+const COMING_SOON = [
+  { label: "Favorites", icon: Star },
+  { label: "Tags", icon: Tag },
+  { label: "Settings", icon: Settings },
+];
+
+const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen, onClose }) => {
   const router = useRouter();
   const { channelId } = useParams();
   const [selectedChannels, setSelectedChannels] = useState<string[]>(["all"]);
@@ -35,52 +43,54 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
     setSelectedChannels([channelId]);
 
     router.push(`/dashboard/${channelId}`);
+    onClose();
   };
 
   return (
-    <aside
-      id="app-sidebar"
-      aria-label="Main navigation"
-      className={`fixed lg:static inset-y-0 left-0 z-30 w-[280px] bg-background border-r border-border/50 transform transition-transform duration-300 h-full ${
-        sidebarOpen
-          ? "translate-x-0 top-[64px]"
-          : "-translate-x-full lg:translate-x-0"
-      }`}
-    >
-      <div className="flex flex-col h-full py-4">
+    <>
+      {/* Mobile backdrop — tap outside the drawer to close it */}
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className={`fixed inset-x-0 bottom-0 top-16 z-20 bg-black/60 transition-opacity duration-300 lg:hidden ${
+          sidebarOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
 
+      <aside
+        id="app-sidebar"
+        aria-label="Main navigation"
+        className={`fixed bottom-0 left-0 top-16 z-30 flex w-[272px] flex-col bg-shell transition-transform duration-300 ease-out lg:static lg:z-auto lg:w-[256px] lg:shrink-0 lg:translate-x-0 lg:shadow-none ${
+          sidebarOpen
+            ? "translate-x-0 shadow-2xl shadow-black/60"
+            : "-translate-x-full"
+        }`}
+      >
         {/* Channels - scrollable */}
         <ChannelsSelector
           selectedChannels={selectedChannels}
           toggleChannel={toggleChannel}
         />
 
-        {/* Footer */}
-        <div className="px-3 pb-3 mt-auto shrink-0 space-y-0.5 border-t border-border/30 pt-3">
-          <button type="button" aria-label="Favorites" className="w-full group flex items-center justify-between px-4 py-3 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all duration-200">
-            <div className="flex items-center space-x-3">
-              <Star className="w-4 h-4 transition-all duration-200 group-hover:text-foreground/80" aria-hidden="true" />
-              <span className="text-sm font-medium">Favorites</span>
-            </div>
-            <span className="text-[10px] uppercase tracking-wider font-bold bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">Soon</span>
-          </button>
-          <button type="button" aria-label="Tags" className="w-full group flex items-center justify-between px-4 py-3 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all duration-200">
-            <div className="flex items-center space-x-3">
-              <Tag className="w-4 h-4 transition-all duration-200 group-hover:text-foreground/80" aria-hidden="true" />
-              <span className="text-sm font-medium">Tags</span>
-            </div>
-            <span className="text-[10px] uppercase tracking-wider font-bold bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">Soon</span>
-          </button>
-          <button type="button" aria-label="Settings" className="w-full group flex items-center justify-between px-4 py-3 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all duration-200">
-            <div className="flex items-center space-x-3">
-              <Settings className="w-4 h-4 transition-all duration-200 group-hover:rotate-45" aria-hidden="true" />
-              <span className="text-sm font-medium">Settings</span>
-            </div>
-            <span className="text-[10px] uppercase tracking-wider font-bold bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">Soon</span>
-          </button>
+        {/* Upcoming features */}
+        <div className="shrink-0 px-3 pb-4 pt-3">
+          <p className="px-3 pb-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-foreground/35">
+            Coming soon
+          </p>
+          <ul aria-label="Coming soon">
+            {COMING_SOON.map(({ label, icon: Icon }) => (
+              <li
+                key={label}
+                className="flex h-9 cursor-default select-none items-center gap-3 rounded-xl px-3 text-sm text-foreground/40"
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 };
 
