@@ -286,7 +286,7 @@ const ChannelContent = () => {
       {/* Toolbar — channel title, or the selection actions while photos are selected */}
       <div
         className={`relative z-10 shrink-0 border-b transition-colors duration-200 ${
-          isSelectionMode ? "bg-primary/[0.06]" : ""
+          isSelectionMode ? "bg-primary/[0.07]" : ""
         } ${isScrolled ? "border-foreground/[0.06]" : "border-transparent"}`}
       >
         <div className="flex h-16 items-center justify-between gap-3 px-4 sm:h-[76px] sm:px-6">
@@ -377,7 +377,7 @@ const ChannelContent = () => {
                   type="button"
                   onClick={openFilePicker}
                   aria-label="Upload photos"
-                  className="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-full bg-primary text-sm font-medium text-primary-foreground shadow-sm transition-[background-color,transform] hover:bg-primary/90 active:scale-[0.97] sm:h-10 sm:w-auto sm:px-5"
+                  className="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-full bg-foreground text-sm font-medium text-background transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.97] sm:h-10 sm:w-auto sm:px-5"
                 >
                   <Upload className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Upload</span>
@@ -418,11 +418,8 @@ const ChannelContent = () => {
       {/* Empty state */}
       {showEmpty && (
         <div className="flex flex-1 flex-col items-center justify-center px-6 pb-16 text-center">
-          <div className="relative mb-6">
-            <div aria-hidden="true" className="absolute inset-2 rounded-full bg-primary/25 blur-2xl" />
-            <div className="relative grid h-20 w-20 place-items-center rounded-3xl bg-gradient-to-b from-foreground/[0.10] to-foreground/[0.03] ring-1 ring-inset ring-foreground/10">
-              <ImagePlus className="h-9 w-9 text-primary" strokeWidth={1.5} aria-hidden="true" />
-            </div>
+          <div className="mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-foreground/[0.05] ring-1 ring-inset ring-foreground/[0.08]">
+            <ImagePlus className="h-7 w-7 text-foreground/60" strokeWidth={1.5} aria-hidden="true" />
           </div>
           <h2 className="text-lg font-semibold tracking-tight">No photos yet</h2>
           <p className="mt-1.5 max-w-sm text-sm text-foreground/50">
@@ -432,7 +429,7 @@ const ChannelContent = () => {
             <button
               type="button"
               onClick={openFilePicker}
-              className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm transition-[background-color,transform] hover:bg-primary/90 active:scale-[0.97]"
+              className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.97]"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
               Upload photos

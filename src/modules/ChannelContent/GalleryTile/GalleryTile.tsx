@@ -90,7 +90,7 @@ const GalleryTile: React.FC<GalleryTileProps> = ({
   return (
     <div
       className={`group absolute select-none rounded-[5px] transition-colors duration-200 [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] sm:rounded-[8px] ${
-        isSelected ? "bg-primary/[0.14]" : ""
+        isSelected ? "bg-primary/[0.18]" : ""
       }`}
       style={{ top, left, width, height }}
     >

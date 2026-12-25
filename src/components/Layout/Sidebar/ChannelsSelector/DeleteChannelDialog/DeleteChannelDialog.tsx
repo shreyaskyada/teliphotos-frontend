@@ -22,14 +22,14 @@ const DeleteChannelDialog: React.FC<DeleteChannelDialogProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[425px] bg-card border-border">
+      <DialogContent className="sm:max-w-[420px]">
         <div className="flex flex-col items-center gap-4 py-4">
           <div className="w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center">
             <AlertTriangle className="w-6 h-6 text-destructive" />
           </div>
           
           <div className="space-y-2 text-center">
-            <DialogTitle className="text-xl font-semibold text-foreground break-words">
+            <DialogTitle className="text-lg font-semibold tracking-tight text-foreground break-words">
               Delete &quot;{channelName}&quot;?
             </DialogTitle>
           </div>
@@ -46,11 +46,11 @@ const DeleteChannelDialog: React.FC<DeleteChannelDialogProps> = ({
         <DialogFooter className="grid grid-cols-2 gap-3 sm:gap-3">
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             size="lg"
             onClick={handleClose}
             disabled={isDeletingChannel}
-            className="w-full bg-transparent border-border text-foreground hover:bg-muted"
+            className="w-full bg-foreground/[0.06] text-foreground shadow-none hover:bg-foreground/10"
           >
             Cancel
           </Button>

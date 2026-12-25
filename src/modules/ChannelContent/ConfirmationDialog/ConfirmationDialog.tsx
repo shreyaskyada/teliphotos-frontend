@@ -26,7 +26,7 @@ const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent
         aria-label="Confirmation Dialog"
-        className="sm:max-w-[400px] bg-popover border-foreground/10 p-6 rounded-3xl"
+        className="sm:max-w-[400px]"
       >
         <div className="flex flex-col items-center gap-4 py-2">
           <div className="w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center">
@@ -34,7 +34,7 @@ const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
           </div>
           
           <div className="space-y-2 text-center">
-            <DialogTitle className="text-xl font-semibold text-foreground text-center">
+            <DialogTitle className="text-lg font-semibold tracking-tight text-foreground text-center">
               {title}
             </DialogTitle>
             <p className="text-sm text-foreground/60 text-center">

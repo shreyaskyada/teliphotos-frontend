@@ -42,23 +42,25 @@ body {
     --background: 0 0% 6%; /* #0f0f0f */
     --foreground: 0 0% 98%; /* #FAFAFA - Nearly WHITE for maximum legibility */
 
-    --card: 0 0% 12%; /* #1e1e1e */
+    /* Neutral, slightly cool surfaces; elevation comes from lightness + hairlines, not colour */
+    --card: 240 5% 10%; /* #18181b */
     --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 12%;
+    --popover: 240 5% 11%; /* #1b1b1f — menus, dialogs, the upload dock */
     --popover-foreground: 0 0% 98%;
 
-    /* Material 3 Primary Blue */
-    --primary: 215 100% 86%; /* #BBD4FE */
-    --primary-foreground: 215 50% 10%; 
+    /* The one accent: the blue from the middle of the logo. Used for state (selection, focus,
+       progress, the current channel), not for decoration. Dark text on it reads at ~6:1 */
+    --primary: 224 92% 70%; /* #6c92f9 */
+    --primary-foreground: 224 60% 8%;
 
-    --secondary: 210 10% 20%; /* #2e3136 */
+    --secondary: 240 5% 15%;
     --secondary-foreground: 0 0% 98%;
 
     --muted: 0 0% 18%; /* #2e2e2e */
-    --muted-foreground: 0 0% 85%; /* #D9D9D9 - Very bright grey for secondary text */
+    --muted-foreground: 240 5% 65%; /* #a1a1aa */
 
-    --accent: 210 10% 20%;
+    --accent: 240 5% 15%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 70% 64%;
@@ -66,7 +68,7 @@ body {
 
     --border: 0 0% 25%; /* #404040 */
     --input: 0 0% 25%;
-    --ring: 215 100% 86%;
+    --ring: 224 92% 70%;
 
     --radius: 1rem;
 
@@ -99,7 +101,7 @@ body {
 }
 
 .dark .scrollbar-thin {
-  scrollbar-color: #475569 transparent;
+  scrollbar-color: rgb(255 255 255 / 0.14) transparent;
 }
 
 /* Webkit (Chrome, Safari) */
@@ -114,7 +116,14 @@ body {
   border-radius: 9999px;
 }
 .dark .scrollbar-thin::-webkit-scrollbar-thumb {
-  background-color: #475569;
+  background-color: rgb(255 255 255 / 0.14);
+}
+.dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(255 255 255 / 0.24);
+}
+
+::selection {
+  background-color: hsl(var(--primary) / 0.35);
 }
 
 .scrollbar-none {

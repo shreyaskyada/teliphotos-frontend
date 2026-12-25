@@ -14,17 +14,17 @@ const inputVariants = cva(
       variant: {
         default: cn(
           // Base colors
-          "bg-white/5 text-white placeholder:text-slate-400",
+          "bg-foreground/[0.04] text-foreground placeholder:text-foreground/35",
           // Border + shadow
-          "border border-slate-700 shadow-sm",
+          "border border-foreground/10",
           // Focus styles
-          "focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50",
+          "focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/60",
           // Disabled
           "disabled:cursor-not-allowed disabled:opacity-50"
         ),
         outline: cn(
-          "border-b border-slate-700 bg-transparent text-white rounded-none",
-          "placeholder:text-slate-400 focus:ring-0 focus:border-primary"
+          "border-b border-foreground/15 bg-transparent text-foreground rounded-none",
+          "placeholder:text-foreground/35 focus:ring-0 focus:border-primary"
         ),
         danger: cn(
           "border border-red-500 text-red-100 placeholder:text-red-400",
@@ -42,8 +42,8 @@ const inputVariants = cva(
 const helperTextVariants = cva("mt-1.5 flex items-center text-sm", {
   variants: {
     variant: {
-      default: "text-slate-400",
-      outline: "text-slate-400",
+      default: "text-foreground/45",
+      outline: "text-foreground/45",
       danger: "text-red-500",
     },
   },

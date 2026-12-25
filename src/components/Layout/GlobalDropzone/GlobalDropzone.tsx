@@ -415,16 +415,19 @@ function GlobalUploaderInner({
       <AnimatePresence>
         {isDragActive && (
           <motion.div
-            className="fixed inset-0 bg-blue-600/90 backdrop-blur-md flex items-center justify-center z-[10000] pointer-events-none"
+            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md pointer-events-none sm:p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <div className="text-white text-3xl font-bold flex flex-col items-center gap-6">
-              <div className="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center shadow-2xl border border-white/30">
-                <Upload className="w-12 h-12 text-white" />
+            <div className="flex h-full w-full flex-col items-center justify-center gap-4 rounded-[28px] border-2 border-dashed border-primary/50 bg-primary/[0.04] text-center">
+              <div className="grid h-16 w-16 place-items-center rounded-2xl bg-primary/15 ring-1 ring-inset ring-primary/25">
+                <Upload className="h-7 w-7 text-primary" strokeWidth={1.75} />
               </div>
-              <span className="tracking-tight">Drop photos to upload</span>
+              <div>
+                <p className="text-xl font-semibold tracking-tight text-foreground">Drop photos to upload</p>
+                <p className="mt-1 text-sm text-foreground/50">They&apos;ll be added to this channel</p>
+              </div>
             </div>
           </motion.div>
         )}
@@ -434,18 +437,18 @@ function GlobalUploaderInner({
       <AnimatePresence>
         {files.length > 0 && (
           <motion.div
-            className="fixed bottom-4 right-4 left-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[380px] bg-neutral-900/95 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-[24px] max-h-[70vh] z-[9999] flex flex-col border border-white/10 overflow-hidden"
+            className="fixed bottom-4 right-4 left-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[380px] bg-popover/95 backdrop-blur-xl shadow-2xl shadow-black/60 rounded-3xl max-h-[70vh] z-[9999] flex flex-col border border-foreground/10 overflow-hidden"
             initial={{ y: 100, opacity: 0, scale: 0.95 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 100, opacity: 0, scale: 0.95 }}
           >
             {/* Header */}
             <div 
-              className="shrink-0 flex justify-between items-center px-6 py-4 border-b border-white/5 bg-white/5 cursor-pointer select-none"
+              className="shrink-0 flex justify-between items-center px-5 py-4 border-b border-foreground/[0.06] cursor-pointer select-none"
               onClick={() => setIsCollapsed(c => !c)}
             >
               <div className="flex items-center gap-2.5">
-                <span className="text-white font-semibold text-[15px]">Uploading</span>
+                <span className="text-foreground font-semibold text-[15px] tracking-tight">Uploading</span>
                 {(() => {
                   const total = files.filter(f => f.stage !== 'rejected').length;
                   const done = files.filter(f => f.stage === 'done').length;
@@ -453,14 +456,14 @@ function GlobalUploaderInner({
                   const inProgress = total > done + failed;
                   return (
                     <div className="flex items-center gap-1.5">
-                      {inProgress && <Loader2 className="w-3 h-3 text-blue-400 animate-spin" />}
+                      {inProgress && <Loader2 className="w-3 h-3 text-primary animate-spin" />}
                       <span className={`text-[13px] font-medium px-2 py-0.5 rounded-full ${
                         inProgress
-                          ? 'bg-blue-500/20 text-blue-300'
+                          ? 'bg-primary/15 text-primary'
                           : failed > 0
-                          ? 'bg-red-500/20 text-red-300'
-                          : 'bg-green-500/20 text-green-400'
-                      }`}>
+                          ? 'bg-red-500/15 text-red-300'
+                          : 'bg-emerald-500/15 text-emerald-300'
+                      } tabular-nums`}>
                         {inProgress
                           ? `${done} / ${total}`
                           : failed > 0
@@ -474,7 +477,7 @@ function GlobalUploaderInner({
               <div className="flex items-center gap-1">
                 <button
                   onClick={(e) => { e.stopPropagation(); setIsCollapsed(c => !c); }}
-                  className="p-1.5 hover:bg-white/10 rounded-full transition-colors text-white/40 hover:text-white"
+                  className="p-1.5 hover:bg-foreground/10 rounded-full transition-colors text-foreground/45 hover:text-foreground"
                   title={isCollapsed ? "Expand" : "Collapse"}
                 >
                   <motion.div animate={{ rotate: isCollapsed ? 180 : 0 }} transition={{ duration: 0.2 }}>
@@ -483,7 +486,7 @@ function GlobalUploaderInner({
                 </button>
                 <button 
                   onClick={(e) => { e.stopPropagation(); handleClearAll(); }}
-                  className="p-1.5 hover:bg-white/10 rounded-full transition-colors text-white/40 hover:text-white"
+                  className="p-1.5 hover:bg-foreground/10 rounded-full transition-colors text-foreground/45 hover:text-foreground"
                   title="Cancel remaining and close"
                 >
                   <X className="w-5 h-5" />
@@ -517,7 +520,7 @@ function GlobalUploaderInner({
                           initial={{ opacity: 0, x: 20 }}
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, scale: 0.8 }}
-                          className="flex items-center gap-3 bg-white/[0.03] hover:bg-white/[0.06] rounded-2xl p-2.5 border border-white/5 transition-colors group relative"
+                          className="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-foreground/[0.04] group relative"
                         >
                     {/* Preview */}
                     <div className="relative w-12 h-12 flex-shrink-0">
@@ -533,22 +536,22 @@ function GlobalUploaderInner({
                           <AlertCircle className="w-6 h-6 text-red-500" />
                         </div>
                       ) : (
-                        <div className="w-full h-full bg-neutral-800 rounded-xl flex items-center justify-center">
-                          <Loader2 className="w-5 h-5 text-gray-500 animate-spin" />
+                        <div className="w-full h-full bg-foreground/[0.06] rounded-xl flex items-center justify-center">
+                          <Loader2 className="w-5 h-5 text-foreground/40 animate-spin" />
                         </div>
                       )}
                     </div>
 
                     <div className="flex-1 min-w-0 pr-6">
-                      <p className="text-[13px] font-medium text-white/90 truncate">
+                      <p className="text-[13px] font-medium text-foreground/90 truncate">
                         {f.file.name}
                       </p>
 
                       <div className="mt-1.5">
                         {f.stage === "uploading" && (
-                          <div className="w-full bg-white/10 h-1 rounded-full overflow-hidden relative">
+                          <div className="w-full bg-foreground/10 h-1 rounded-full overflow-hidden relative">
                             <motion.div
-                              className="h-full bg-blue-500"
+                              className="h-full rounded-full bg-primary"
                               initial={{ width: 0 }}
                               animate={{ width: `${f.progress}%` }}
                             />
@@ -556,19 +559,19 @@ function GlobalUploaderInner({
                         )}
 
                         {(f.stage === "queued" || f.stage === "checking") && (
-                          <span className="text-white/40 text-[11px] font-medium">Waiting…</span>
+                          <span className="text-foreground/40 text-[11px] font-medium">Waiting…</span>
                         )}
 
                         {/* Any server-side stage (processing, converting, uploading to telegram, …) */}
                         {!IDLE_STAGES.includes(f.stage) && f.stage !== "uploading" && (
-                          <div className="flex items-center gap-1.5 text-yellow-500 text-[10px] font-semibold uppercase tracking-wider">
-                            <span className="w-1 h-1 rounded-full bg-yellow-500 animate-pulse" />
-                            Processing...
+                          <div className="flex items-center gap-1.5 text-amber-300/90 text-[11px] font-medium">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" />
+                            Processing…
                           </div>
                         )}
 
                         {f.stage === "done" && (
-                          <div className="flex items-center gap-1 text-green-400 text-[11px] font-medium">
+                          <div className="flex items-center gap-1 text-emerald-400 text-[11px] font-medium">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             Complete
                           </div>
@@ -580,7 +583,7 @@ function GlobalUploaderInner({
                               {f.error ? `Failed: ${f.error}` : "Failed"}
                             </span>
                             <button
-                              className="text-white/60 hover:text-white underline decoration-white/20 underline-offset-2"
+                              className="text-foreground/70 hover:text-foreground underline decoration-foreground/25 underline-offset-2"
                               onClick={() => handleRetry(f)}
                             >
                               Retry
@@ -598,7 +601,7 @@ function GlobalUploaderInner({
 
                     <button
                       onClick={() => handleCancel(f.id)}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 p-1.5 hover:bg-white/10 rounded-lg transition-all text-white/30 hover:text-white"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 p-1.5 hover:bg-foreground/10 rounded-full transition-all text-foreground/40 hover:text-foreground"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -609,7 +612,7 @@ function GlobalUploaderInner({
                       <button
                         type="button"
                         onClick={showMoreRows}
-                        className="w-full rounded-xl py-2 text-center text-[12px] font-medium text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white"
+                        className="w-full rounded-xl py-2 text-center text-[12px] font-medium text-foreground/50 transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
                       >
                         Show {Math.min(hiddenCount, VISIBLE_ROWS_STEP)} more
                         {hiddenCount > VISIBLE_ROWS_STEP ? ` of ${hiddenCount}` : ""}
@@ -618,12 +621,12 @@ function GlobalUploaderInner({
                   </div>
 
                   {files.every(f => f.stage === 'done') && (
-                    <div className="shrink-0 p-4 bg-white/5 border-t border-white/5">
+                    <div className="shrink-0 p-3 border-t border-foreground/[0.06]">
                       <button
                         onClick={handleClearAll}
-                        className="w-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold py-3 rounded-xl shadow-lg transition-all active:scale-[0.98]"
+                        className="w-full h-10 rounded-full bg-foreground text-background text-sm font-medium transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.98]"
                       >
-                        Clear and Close
+                        Done
                       </button>
                     </div>
                   )}
