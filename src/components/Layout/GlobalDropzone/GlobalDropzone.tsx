@@ -39,7 +39,9 @@ const MAX_PARALLEL_UPLOADS = 3;
 const IDLE_STAGES = ["checking", "queued", "done", "error", "rejected"];
 // At most one gallery refresh per channel per interval while uploads keep completing
 const REFRESH_INTERVAL_MS = 3000;
-const MAX_VISIBLE_ROWS = 50;
+// Rows rendered at first, and how many more each time the list is scrolled to the end
+const INITIAL_VISIBLE_ROWS = 50;
+const VISIBLE_ROWS_STEP = 50;
 
 // Only formats Telegram accepts as photos (and every browser can preview)
 const ACCEPTED_TYPES = {
@@ -371,15 +373,25 @@ function GlobalUploaderInner({
   };
 
   // A batch can hold hundreds of files; rendering (and layout-animating) a row for
-  // each one would make every progress tick expensive. Show the most relevant ones.
+  // each one would make every progress tick expensive. Show the most relevant ones
+  // first and render more as the list is scrolled.
+  const [visibleLimit, setVisibleLimit] = useState(INITIAL_VISIBLE_ROWS);
+  useEffect(() => {
+    if (files.length === 0) setVisibleLimit(INITIAL_VISIBLE_ROWS);
+  }, [files.length]);
   const visibleFiles = useMemo(
     () =>
       [...files]
         .sort((a, b) => stagePriority(a.stage) - stagePriority(b.stage))
-        .slice(0, MAX_VISIBLE_ROWS),
-    [files]
+        .slice(0, visibleLimit),
+    [files, visibleLimit]
   );
   const hiddenCount = files.length - visibleFiles.length;
+  const showMoreRows = () => setVisibleLimit((limit) => limit + VISIBLE_ROWS_STEP);
+  const handleListScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
+    if (hiddenCount > 0 && scrollHeight - scrollTop - clientHeight < 120) showMoreRows();
+  };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     noClick: true,
@@ -493,7 +505,10 @@ function GlobalUploaderInner({
                   className="flex flex-col min-h-0"
                 >
                   {/* List: takes whatever height is left and scrolls */}
-                  <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 scrollbar-none">
+                  <div
+                    onScroll={handleListScroll}
+                    className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 scrollbar-none"
+                  >
                     <AnimatePresence initial={false}>
                       {visibleFiles.map((f) => (
                         <motion.div
@@ -591,9 +606,14 @@ function GlobalUploaderInner({
                     ))}
                   </AnimatePresence>
                     {hiddenCount > 0 && (
-                      <p className="text-center text-white/40 text-[12px] py-1">
-                        + {hiddenCount} more
-                      </p>
+                      <button
+                        type="button"
+                        onClick={showMoreRows}
+                        className="w-full rounded-xl py-2 text-center text-[12px] font-medium text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white"
+                      >
+                        Show {Math.min(hiddenCount, VISIBLE_ROWS_STEP)} more
+                        {hiddenCount > VISIBLE_ROWS_STEP ? ` of ${hiddenCount}` : ""}
+                      </button>
                     )}
                   </div>
 
