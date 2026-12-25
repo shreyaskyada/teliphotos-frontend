@@ -21,48 +21,49 @@ const CreateChannelDialog: React.FC<CreateChannelDialogProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[425px] bg-card border-border">
-        <DialogTitle className="text-xl font-semibold text-foreground">
-          Create New Channel
+      <DialogContent className="sm:max-w-[440px]">
+        <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
+          New channel
         </DialogTitle>
+        <p className="mt-1 text-sm text-foreground/50">
+          A private Telegram channel that holds your photos.
+        </p>
 
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(handleSubmit)}
-            className="mt-6 space-y-6"
+            className="mt-6 space-y-5"
           >
             {/* Channel Name */}
             <FormInput<CreateChannelData>
               name="name"
-              label="Channel Name"
+              label="Name"
               required
-              placeholder="e.g. Family Vacation 2024"
+              placeholder="e.g. Family trip"
               disabled={isCreatingChannel}
               maxLength={50}
-              className="bg-muted/50 border-input"
               helperText={`${form.watch("name")?.length || 0}/50 characters`}
             />
 
             {/* Description */}
             <FormInput<CreateChannelData>
               name="description"
-              label="Description (Optional)"
+              label="Description (optional)"
               placeholder="What's this channel for?"
               disabled={isCreatingChannel}
               maxLength={200}
-              className="bg-muted/50 border-input"
               helperText={`${
                 form.watch("description")?.length || 0
               }/200 characters`}
             />
 
-            <DialogFooter className="flex justify-end gap-3 pt-4">
+            <DialogFooter className="flex justify-end gap-2 pt-2">
               <Button
                 type="button"
                 variant="ghost"
                 onClick={handleClose}
                 disabled={isCreatingChannel}
-                className="text-muted-foreground hover:text-foreground hover:bg-muted"
+                className="w-auto bg-foreground/[0.06] px-5 text-foreground shadow-none hover:bg-foreground/10"
               >
                 Cancel
               </Button>
@@ -70,9 +71,9 @@ const CreateChannelDialog: React.FC<CreateChannelDialogProps> = ({
                 type="submit"
                 loading={isCreatingChannel}
                 disabled={!form.watch("name")?.trim()}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-6"
+                className="w-auto bg-foreground px-6 text-background shadow-none hover:bg-foreground/90"
               >
-                Create
+                Create channel
               </Button>
             </DialogFooter>
           </form>

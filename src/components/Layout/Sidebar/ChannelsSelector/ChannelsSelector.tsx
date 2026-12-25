@@ -12,17 +12,6 @@ interface ChannelsSelectorProps {
   toggleChannel: (channelId: string) => void;
 }
 
-// Hues for the channel glyphs (Telegram-like avatar colours); a channel always gets the same one
-const GLYPH_HUES = [214, 262, 330, 22, 145, 190, 0, 290];
-
-const glyphHue = (title: string) => {
-  let hash = 0;
-  for (let i = 0; i < title.length; i++) {
-    hash = (hash * 31 + title.charCodeAt(i)) | 0;
-  }
-  return GLYPH_HUES[Math.abs(hash) % GLYPH_HUES.length];
-};
-
 // "Channel 1" → "C1", "Trips" → "T". Array.from keeps emoji intact
 const glyphText = (title: string) =>
   title
@@ -33,25 +22,22 @@ const glyphText = (title: string) =>
     .join("")
     .toUpperCase() || "#";
 
+// Neutral tiles keep the sidebar quiet next to the photos; only the open channel gets the accent
 const ChannelGlyph: React.FC<{ title: string; active: boolean }> = ({
   title,
   active,
-}) => {
-  const hue = glyphHue(title);
-  return (
-    <span
-      aria-hidden="true"
-      className={`grid h-7 w-7 shrink-0 place-items-center rounded-[8px] text-[11px] font-semibold tracking-tight text-white shadow-sm shadow-black/30 transition-opacity ${
-        active ? "opacity-100" : "opacity-80 group-hover:opacity-100"
-      }`}
-      style={{
-        backgroundImage: `linear-gradient(145deg, hsl(${hue} 75% 64%), hsl(${hue} 65% 46%))`,
-      }}
-    >
-      {glyphText(title)}
-    </span>
-  );
-};
+}) => (
+  <span
+    aria-hidden="true"
+    className={`grid h-7 w-7 shrink-0 place-items-center rounded-[8px] text-[11px] font-semibold tracking-tight transition-colors ${
+      active
+        ? "bg-primary text-primary-foreground"
+        : "bg-foreground/[0.07] text-foreground/60 ring-1 ring-inset ring-foreground/[0.06] group-hover:text-foreground/85"
+    }`}
+  >
+    {glyphText(title)}
+  </span>
+);
 
 const ChannelsSelector: React.FC<ChannelsSelectorProps> = ({
   toggleChannel,

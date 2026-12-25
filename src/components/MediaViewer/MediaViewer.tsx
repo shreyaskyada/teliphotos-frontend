@@ -836,7 +836,7 @@ const MediaViewer = ({
       {showInfo && (
         <aside
           aria-label="Photo info"
-          className="absolute inset-x-0 bottom-0 z-20 max-h-[60%] overflow-y-auto rounded-t-3xl border-t border-white/10 bg-neutral-900/95 p-5 backdrop-blur-xl md:static md:max-h-none md:w-[340px] md:shrink-0 md:rounded-none md:border-l md:border-t-0 md:bg-neutral-950 md:p-6"
+          className="absolute inset-x-0 bottom-0 z-20 max-h-[60%] overflow-y-auto rounded-t-3xl border-t border-white/10 bg-popover/95 p-5 backdrop-blur-xl md:static md:max-h-none md:w-[340px] md:shrink-0 md:rounded-none md:border-l md:border-t-0 md:bg-shell md:p-6"
         >
           <div className="mb-5 flex items-center justify-between">
             <h2 className="text-base font-semibold">Info</h2>

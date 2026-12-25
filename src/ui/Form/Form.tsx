@@ -135,7 +135,7 @@ const FormDescription = React.forwardRef<
     <p
       ref={ref}
       id={formDescriptionId}
-      className={cn("text-xs text-slate-500", className)}
+      className={cn("text-xs text-foreground/45", className)}
       {...props}
     />
   );

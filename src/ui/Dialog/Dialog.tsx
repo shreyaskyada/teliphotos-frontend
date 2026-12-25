@@ -15,7 +15,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-[9999] bg-black/60 backdrop-blur-[2px] transition-opacity",
+      "fixed inset-0 z-[9999] bg-black/70 backdrop-blur-sm transition-opacity",
       "data-[state=open]:animate-in data-[state=closed]:animate-out",
       "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
       className
@@ -38,8 +38,8 @@ const DialogContent = React.forwardRef<
       ref={ref}
       className={cn(
         "fixed left-1/2 top-1/2 z-[9999] w-full max-w-lg -translate-x-1/2 -translate-y-1/2",
-        "rounded-2xl border border-white/10 bg-[#0D1117] p-6 shadow-xl",
-        "text-white focus:outline-none",
+        "rounded-3xl border border-foreground/10 bg-popover p-6 shadow-2xl shadow-black/60",
+        "text-foreground focus:outline-none",
         "data-[state=open]:animate-in data-[state=closed]:animate-out",
         "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
         "data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95",
@@ -52,8 +52,8 @@ const DialogContent = React.forwardRef<
         <button
           className={cn(
             "absolute right-4 top-4 flex h-8 w-8 items-center justify-center",
-            "rounded-lg border border-white/10 bg-white/5 text-slate-300",
-            "hover:bg-white/10 hover:text-white transition-colors"
+            "rounded-full text-foreground/50",
+            "hover:bg-foreground/[0.08] hover:text-foreground transition-colors"
           )}
           aria-label="Close"
         >
