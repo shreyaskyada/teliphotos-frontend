@@ -5,7 +5,7 @@ import { useDeleteMedia, useGetChannelContent } from "@telephotos/services";
 import { refreshChannelFirstPage } from "@telephotos/services/channels";
 import { getPhotoVideoThumbnailURL } from "@telephotos/services/media";
 import { useParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import type { RenderItem } from "./types";
 import { useLiveChannelContent } from "./useLiveChannelContent";
 
@@ -149,17 +149,17 @@ export const useChannelContent = () => {
           height,
           messageId,
           imageURL,
-          date: (msg as any).date ?? 0,
-        } as RenderItem & { date: number };
+          date: msg.date ?? 0,
+        };
         itemCacheRef.current.set(messageId, newItem);
         result.push(newItem);
       }
     }
 
     // Sort newest-first by Telegram message send time (Unix timestamp).
-    result.sort((a, b) => ((b as any).date ?? 0) - ((a as any).date ?? 0));
+    result.sort((a, b) => (b.date ?? 0) - (a.date ?? 0));
 
-      return result;
+    return result;
   }, [messages, channelId]);
 
   const viewerItems = useMemo(
@@ -171,11 +171,13 @@ export const useChannelContent = () => {
         messageId: it.messageId,
         width: it.width,
         height: it.height,
+        createdAt: it.date || undefined,
       })),
     [items]
   );
 
-  const toggleSelection = (itemId: string | number) => {
+  // Stable callbacks, so memoized grid tiles only re-render when their own props change
+  const toggleSelection = useCallback((itemId: string | number) => {
     setSelectedItems((prev) => {
       const newSet = new Set(prev);
       if (newSet.has(itemId)) {
@@ -185,13 +187,35 @@ export const useChannelContent = () => {
       }
       return newSet;
     });
-  };
+  }, []);
 
-  const deselectAll = () => {
+  // Selects every id, or deselects them all if they are all selected already
+  const toggleGroupSelection = useCallback((itemIds: string[]) => {
+    setSelectedItems((prev) => {
+      const allSelected = itemIds.every((id) => prev.has(id));
+      const newSet = new Set(prev);
+      for (const id of itemIds) {
+        if (allSelected) newSet.delete(id);
+        else newSet.add(id);
+      }
+      return newSet;
+    });
+  }, []);
+
+  const deselectAll = useCallback(() => {
     setSelectedItems(new Set());
-  };
+  }, []);
 
-  const isSelectionMode = selectedItems.size;
+  const selectAll = useCallback(() => {
+    setSelectedItems(new Set(items.map((item) => item.messageId)));
+  }, [items]);
+
+  const openViewer = useCallback((index: number) => {
+    setViewerIndex(index);
+    setViewerOpen(true);
+  }, []);
+
+  const isSelectionMode = selectedItems.size > 0;
 
   const handleDialogClose = () => {
     setIsDialogOpen(false);
@@ -231,9 +255,13 @@ export const useChannelContent = () => {
     channelId,
     liveContentUrls,
     toggleSelection,
+    toggleGroupSelection,
     deselectAll,
+    selectAll,
+    openViewer,
     isSelectionMode,
     channel: messages?.channel,
+    totalCount: Number(messages?.pagination?.total) || 0,
     isDialogOpen,
     handleDialogClose,
     handleDialogConfirm,

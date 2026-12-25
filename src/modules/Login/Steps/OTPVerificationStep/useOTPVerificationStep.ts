@@ -7,14 +7,34 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const RESEND_COUNTDOWN_SECONDS = 60;
+const MIN_OTP_LENGTH = 5;
+const MAX_OTP_LENGTH = 8;
+
+// Telegram rate-limits sign-ins with FLOOD_WAIT (HTTP 420), e.g.
+// "A wait of 81392 seconds is required (caused by auth.SignIn)"
+const getFloodWaitSeconds = (err: any): number | null => {
+  const message: string = err?.response?.data?.message ?? "";
+  const match = message.match(/wait of (\d+) seconds/i);
+  if (match) return Number(match[1]);
+  return err?.response?.status === 420 ? 0 : null;
+};
+
+const formatWait = (seconds: number): string => {
+  if (seconds <= 0) return "a while";
+  const totalMinutes = Math.ceil(seconds / 60);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours === 0) return `${minutes} min`;
+  return minutes === 0 ? `${hours} h` : `${hours} h ${minutes} min`;
+};
 
 export const useOTPVerificationStep = (isActive: boolean) => {
-  const [otpCode, setOtpCode] = useState(["", "", "", "", ""]);
+  const [otpCode, setOtpCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [error, setError] = useState("");
   const [countdown, setCountdown] = useState(RESEND_COUNTDOWN_SECONDS);
-  const otpRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const otpInputRef = useRef<HTMLInputElement | null>(null);
   const [phoneNumber, setPhoneNumber] = useState<string | null>(null);
   const router = useRouter(); // ✅ app router navigation
 
@@ -24,6 +44,7 @@ export const useOTPVerificationStep = (isActive: boolean) => {
     if (!isActive) return;
     setPhoneNumber(sessionStorage.getItem(LOGIN_PHONE_NUMBER_KEY));
     setCountdown(RESEND_COUNTDOWN_SECONDS);
+    setTimeout(() => otpInputRef.current?.focus(), 100);
   }, [isActive]);
 
   useEffect(() => {
@@ -32,57 +53,19 @@ export const useOTPVerificationStep = (isActive: boolean) => {
     return () => clearTimeout(timer);
   }, [isActive, countdown]);
 
-  const handleOtpChange = (index: number, value: string) => {
-    if (value.length <= 1 && /^\d*$/.test(value)) {
-      const newOtp = [...otpCode];
-      newOtp[index] = value;
-      setOtpCode(newOtp);
-      setError("");
-
-      if (value && index < 4) {
-        otpRefs.current[index + 1]?.focus();
-      }
-
-      if (value && newOtp.every((digit) => digit !== "")) {
-        // setTimeout(() => handleOtpSubmit(), 300);
-
-        handleOtpSubmit(newOtp.join(""));
-      }
-    }
+  // Keeps digits only, so pasted codes like "123 456" or "Code: 12345" work too
+  const handleOtpChange = (value: string) => {
+    setOtpCode(value.replace(/\D/g, "").slice(0, MAX_OTP_LENGTH));
+    setError("");
   };
 
-  const handleOtpKeyDown = (index: number, e: React.KeyboardEvent) => {
-    if (e.key === "Backspace" && !otpCode[index] && index > 0) {
-      otpRefs.current[index - 1]?.focus();
-    }
-  };
+  const handleOtpSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const code = otpCode;
 
-  const handleOtpPaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
-    e.preventDefault();
-    const pasteData = e.clipboardData.getData("text/plain").trim().replace(/\D/g, "").slice(0, 5);
-
-    if (pasteData) {
-      const newOtp = [...otpCode];
-      for (let i = 0; i < pasteData.length; i++) {
-        newOtp[i] = pasteData[i];
-      }
-      setOtpCode(newOtp);
-      setError("");
-
-      const focusIndex = Math.min(pasteData.length, 4);
-      otpRefs.current[focusIndex]?.focus();
-
-      if (newOtp.every((digit) => digit !== "")) {
-        handleOtpSubmit(newOtp.join(""));
-      }
-    }
-  };
-
-  const handleOtpSubmit = async (newOtp: string) => {
-    const code = newOtp;
-
-    if (code.length !== 5) {
-      setError("Please enter the complete 5-digit code");
+    // Telegram codes are 5 or 6 digits depending on the account, so no fixed length
+    if (code.length < MIN_OTP_LENGTH) {
+      setError("Please enter the complete code from Telegram");
       return;
     }
 
@@ -118,8 +101,13 @@ export const useOTPVerificationStep = (isActive: boolean) => {
       }; path=/; max-age=${40 * 24 * 60 * 60}; samesite=lax`;
 
       router.push("/dashboard");
-    } catch {
-      setError("Please enter valid OTP.");
+    } catch (err: any) {
+      const waitSeconds = getFloodWaitSeconds(err);
+      setError(
+        waitSeconds !== null
+          ? `Too many login attempts. Telegram has paused logins for this number — try again in ${formatWait(waitSeconds)}.`
+          : "Please enter valid OTP."
+      );
     } finally {
       setIsLoading(false);
     }
@@ -134,7 +122,7 @@ export const useOTPVerificationStep = (isActive: boolean) => {
       return;
     }
 
-    setOtpCode(["", "", "", "", ""]);
+    setOtpCode("");
     setError("");
 
     try {
@@ -146,7 +134,7 @@ export const useOTPVerificationStep = (isActive: boolean) => {
         data.phoneCodeHash.phoneCodeHash
       );
       setCountdown(RESEND_COUNTDOWN_SECONDS);
-      setTimeout(() => otpRefs.current[0]?.focus(), 100);
+      setTimeout(() => otpInputRef.current?.focus(), 100);
     } catch (err: any) {
       setError(
         err?.response?.data?.message ||
@@ -164,10 +152,8 @@ export const useOTPVerificationStep = (isActive: boolean) => {
     isResending,
     error,
     countdown,
-    otpRefs,
+    otpInputRef,
     handleOtpChange,
-    handleOtpKeyDown,
-    handleOtpPaste,
     handleOtpSubmit,
     handleResendCode,
     phoneNumber,

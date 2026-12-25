@@ -1,4 +1,5 @@
 import { getPhotoStreamURL } from "@telephotos/services/media";
+import { ImageOff } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useMemo, useState } from "react";
 import { MediaContentProps } from "./types";
@@ -61,21 +62,22 @@ const MediaContent: React.FC<MediaContentProps> = ({
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
-      {/* Skeleton shimmer — only until the first image loads, never when swapping URLs */}
+    <div className="relative h-full w-full overflow-hidden">
+      {/* Placeholder pulse — only until the first image loads, never when swapping URLs */}
       {!hasLoaded && !gaveUp && (
-        <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 dark:from-gray-700 dark:via-gray-600 dark:to-gray-700 flex items-center justify-center">
+        <div className="absolute inset-0 flex animate-pulse items-center justify-center bg-foreground/[0.05]">
           {retryCount > 0 && (
-            <span className="text-[10px] sm:text-xs text-gray-400 dark:text-gray-500 font-medium animate-pulse">
-              Preparing preview...
+            <span className="text-[10px] font-medium text-foreground/40 sm:text-xs">
+              Preparing preview…
             </span>
           )}
         </div>
       )}
 
       {gaveUp && (
-        <div className="flex h-full w-full items-center justify-center text-gray-500 dark:text-gray-400 text-sm">
-          Failed to load
+        <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-foreground/35">
+          <ImageOff className="h-5 w-5" aria-hidden="true" />
+          <span className="text-[11px] font-medium">Couldn&apos;t load</span>
         </div>
       )}
 

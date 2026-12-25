@@ -11,4 +11,6 @@ export type RenderItem = {
   height: number;
   messageId: string;
   imageURL?: string;
+  /** Upload time, Unix seconds */
+  date?: number;
 };
