@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     default: "Telephotos | Free Photo Storage Cloud",
     template: "%s | Telephotos",
   },
-  description: "Transform your Telegram account into a free photo storage cloud gallery. Upload, organize, and view uncompressed memories for free without server fees.",
+  description: "A free photo gallery that keeps your photos in private channels on your own Telegram account. Telegram has no storage cap, and Telephotos makes it easy to browse.",
   keywords: [
     "free photo storage cloud",
     "telegram photo gallery",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://telephotos.app",
     title: "Telephotos | Free Photo Storage Cloud",
-    description: "Transform your Telegram account into a free photo storage cloud gallery. Upload, organize, and view uncompressed memories for free without server fees.",
+    description: "A free photo gallery that keeps your photos in private channels on your own Telegram account. Telegram has no storage cap, and Telephotos makes it easy to browse.",
     siteName: "Telephotos",
     images: [{
       url: "/api/og",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Telephotos | Free Photo Storage Cloud",
-    description: "Turn your Telegram account into a free photo storage cloud. Secure, uncompressed, and totally free.",
+    description: "A free photo gallery that keeps your photos in your own Telegram account.",
     images: ["/api/og"],
   },
   verification: {

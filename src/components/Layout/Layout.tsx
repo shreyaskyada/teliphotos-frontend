@@ -1,8 +1,8 @@
 "use client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { CONFIG } from "@telephotos/utils/config";
 import React, { useCallback, useEffect, useState } from "react";
 import AdBanner160x600 from "../AdBanner160x600";
+import { ConsentBanner, useAdsAllowed } from "../Consent";
 import { GlobalDropzone } from "./GlobalDropzone";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
@@ -13,6 +13,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   // server requests (and users) during SSR
   const [queryClient] = useState(() => new QueryClient());
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  // Ad scripts only load once the visitor allows ad cookies
+  const adsAllowed = useAdsAllowed();
 
   const handleToggleSidebar = () => {
     setIsSidebarOpen((prev) => !prev);
@@ -51,7 +53,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             </main>
 
             {/* Right: Ad sidebar — hidden on mobile, visible on large screens */}
-            {CONFIG.ADS_ENABLED && (
+            {adsAllowed && (
               <aside
                 aria-label="Advertisement sidebar"
                 className="hidden xl:flex flex-col items-center pt-2 pb-3 pr-3 gap-3 shrink-0"
@@ -67,6 +69,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             )}
           </div>
         </div>
+        <ConsentBanner />
       </GlobalDropzone>
     </QueryClientProvider>
   );

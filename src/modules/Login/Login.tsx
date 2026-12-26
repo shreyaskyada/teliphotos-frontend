@@ -11,7 +11,7 @@ const Login = () => {
   const [loginStep, setLoginStep] = useState<LoginStep>("phone");
 
   return (
-    <div className="min-h-[100dvh] relative overflow-x-hidden overflow-y-auto bg-[#020617] text-slate-200">
+    <div className="min-h-[100dvh] relative overflow-x-hidden overflow-y-auto bg-shell text-slate-200">
       <div className="fixed inset-0 pointer-events-none z-0">
         <div
           className={`absolute transition-all duration-1000 ${

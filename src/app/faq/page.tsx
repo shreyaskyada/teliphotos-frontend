@@ -1,93 +1,123 @@
 import { FAQItem } from "@telephotos/components/FAQItem";
-import { PublicFooter } from "@telephotos/components/PublicFooter";
-import { PublicNavbar } from "@telephotos/components/PublicNavbar";
+import { PageHeader, PublicPage } from "@telephotos/components/PublicPage";
+import Link from "next/link";
 
-
-
-const faqs = [
+const SECTIONS: { title: string; faqs: { q: string; a: string }[] }[] = [
   {
-    q: "What is Telephotos and how does it actually work?",
-    a: "Telephotos is a modern gallery interface built on top of the Telegram API. Instead of paying for expensive cloud providers like iCloud, Google Photos, or Dropbox, Telephotos lets you use your own private Telegram channels or Saved Messages to store unlimited photos securely. We provide a beautiful, fast interface to browse, organize, and upload your memories, while all the actual data remains safely encrypted on Telegram's servers. This ensures you keep full control over your precious files while enjoying a premium viewing experience."
+    title: "The basics",
+    faqs: [
+      {
+        q: "What is Telephotos?",
+        a: "A photo gallery for your Telegram account. Your photos are stored in private channels on your own account, and Telephotos shows them as a grid grouped by day, with a full-screen viewer, bulk upload and bulk delete.",
+      },
+      {
+        q: "Is it really free? Who pays for the servers?",
+        a: "Yes. The gallery shows a few ads and they pay for the servers. You choose whether ad partners may use cookies. If you say no, no ads are loaded at all.",
+      },
+      {
+        q: "Is Telephotos made by Telegram?",
+        a: "No. It's an independent app that uses Telegram's public API. Telegram doesn't make, endorse or sponsor it.",
+      },
+      {
+        q: "Do I need to install anything?",
+        a: "No. It runs in any modern browser on a phone or a computer.",
+      },
+    ],
   },
   {
-    q: "Is Telephotos really 100% free with unlimited storage?",
-    a: "Yes! Because we leverage the official Telegram API, your files are stored within your Telegram account. Telegram famously provides unlimited cloud storage for all users, up to 2GB per file (or 4GB for Premium users). We do not charge you for the data storage because your files live in your Telegram account, not on our servers. Our service acts as a dashboard for the files in your Telegram cloud, and it is funded by ads. Storage remains subject to Telegram's own limits and policies."
+    title: "Your account and privacy",
+    faqs: [
+      {
+        q: "Is it safe to log in with my phone number?",
+        a: "It works the same way as logging in to Telegram on a new phone: Telegram sends you a code. Telephotos then appears in Telegram under Settings → Devices, where you can end it at any time. Telephotos never asks for your Telegram cloud password.",
+      },
+      {
+        q: "Can you see my photos?",
+        a: "Nobody at Telephotos looks at your photos, and we don't keep copies. Uploads pass through our server on the way to Telegram and are deleted when the upload finishes. Thumbnails are kept for about an hour so the grid loads quickly. Telephotos isn't end-to-end encrypted: our server holds an encrypted login session for your account so it can work for you.",
+      },
+      {
+        q: "Can I use Telephotos on more than one device?",
+        a: "Yes. Each device you log in from gets its own Telegram session, and logging out on one doesn't affect the others.",
+      },
+      {
+        q: "How do I delete my account?",
+        a: "Log out, end the session in Telegram, and email us to remove the account details we hold. The delete-your-data page walks through it. Your photos stay in Telegram unless you delete them there.",
+      },
+    ],
   },
   {
-    q: "Will Telephotos compress or reduce the quality of my photos?",
-    a: "No, we ensure highest quality retention. Unlike many other platforms that silently compress images to save space, when you upload through Telephotos as files, they are saved as raw documents on Telegram. This means the original resolution, metadata, and EXIF data of your photography is completely preserved. What you upload is exactly what you can download years later."
+    title: "Photos and storage",
+    faqs: [
+      {
+        q: "Does Telephotos compress my photos?",
+        a: "The original file is stored untouched in your channel. Telegram also gets a smaller copy (up to 2560 pixels) so the photo looks normal in a chat, and that copy is what the gallery shows when you open a photo. You can download the original from any Telegram app.",
+      },
+      {
+        q: "Which files can I upload?",
+        a: "JPEG, PNG, GIF and WebP. Telegram also has rules for photos: width plus height can't exceed 10,000 pixels, and the long side can't be more than 20 times the short side. Files outside those limits are flagged before they upload.",
+      },
+      {
+        q: "Is there really no storage limit?",
+        a: "Telegram doesn't limit how much you store in total. Single files can be up to 2 GB, or 4 GB with Telegram Premium. Telegram can rate-limit accounts that upload very large amounts very quickly, which is why Telephotos uploads a few files at a time.",
+      },
+      {
+        q: "Can I use channels I already have in Telegram?",
+        a: "Not yet. Telephotos shows the channels you create in Telephotos.",
+      },
+      {
+        q: "Where do my photos show up in Telegram?",
+        a: "Each album is a channel in your Telegram chat list. Every photo appears there twice: once as the original file and once as a regular photo.",
+      },
+      {
+        q: "If I delete something in Telephotos, is it gone from Telegram too?",
+        a: "Yes. Deleting photos removes both copies from the channel, and deleting an album deletes the whole channel. Neither can be undone, so the app asks you to confirm.",
+      },
+      {
+        q: "What happens if I stop using Telephotos?",
+        a: "Nothing is lost. Your photos are in your Telegram channels, not with us, so they stay where they are.",
+      },
+    ],
   },
-  {
-    q: "Can Telephotos or anyone else see my private photos?",
-    a: "Nobody at Telephotos looks through your photos, and we never keep permanent copies of them. Your originals are stored in your own Telegram channels, protected by Telegram's cloud encryption. To make the gallery work, our servers do handle your media briefly and automatically: uploads pass through our server on their way to Telegram and are deleted right after, and small preview thumbnails are cached for about an hour so your grid loads fast. Telephotos is not end-to-end encrypted: like any app you log in to with Telegram, our servers hold a login session for your account, which you can end anytime from Telegram → Settings → Devices. Our Privacy Policy explains exactly what we store."
-  },
-  {
-    q: "What happens if I decide to stop using Telephotos?",
-    a: "You have complete freedom to leave at any time without losing a single file. Since all media exists within your Telegram application, deleting or stopping your use of Telephotos has zero impact on your files. You can just open the official Telegram app on your phone or desktop, navigate to the channel you used as your photo album, and all your high-quality files will be right there."
-  },
-  {
-    q: "Can I organize my photos into folders or albums?",
-    a: "Yes. In Telephotos, you organize your media using Telegram Channels. Each private channel acts as an album or a folder. You might create a channel named 'Europe Trip 2024' or 'Family Gatherings', and upload photos directly to it through Telephotos. Our dashboard then segregates these channels, letting you view and manage separate collections effortlessly."
-  },
-  {
-    q: "Do I need a Telegram account to sign up?",
-    a: "Yes, an active Telegram account is required since all the backend storage operations happen through your account. When you log in to Telephotos, you authorize our app using your Telegram phone number. This adds a Telegram session for Telephotos, which we use only to manage the channels and media you work with in Telephotos. Telephotos is an independent app and is not affiliated with Telegram."
-  }
 ];
-
-// Collapsible FAQ item logic is handled in the shared client component @telephotos/components/FAQItem
 
 export default function FAQPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
+    mainEntity: SECTIONS.flatMap((s) => s.faqs).map((faq) => ({
       "@type": "Question",
       name: faq.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.a,
-      },
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
     })),
   };
 
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-200">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    <PublicPage>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <PageHeader
+        eyebrow="FAQ"
+        title="Questions and answers"
+        intro={<p>Straight answers about how Telephotos works, what it stores, and what it can&apos;t do yet.</p>}
       />
-      <PublicNavbar />
-      
-      <main className="pt-32 pb-24 px-6 max-w-4xl mx-auto space-y-12">
-        <div className="text-center space-y-4">
-           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-4">
-             Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">Questions</span>
-           </h1>
-           <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-             Everything you need to know about Telephotos, your new unlimited photo gallery powered by Telegram's cloud storage. Learn how we keep your data secure and accessible.
-           </p>
-        </div>
-
-        <div className="space-y-6 pt-8">
-          {faqs.map((faq, idx) => (
-            <FAQItem key={idx} faq={faq} large={true} />
-          ))}
-        </div>
-
-        <div className="mt-16 bg-slate-900 border border-white/10 rounded-2xl p-8 text-center space-y-4 shadow-xl glass-panel relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-tr from-violet-600/10 to-cyan-600/10 z-0"></div>
-            <div className="relative z-10">
-                <h2 className="text-2xl font-bold text-white">Still have questions?</h2>
-                <p className="text-slate-400 mb-6">Our support team is always here to help you get the most out of your infinite gallery.</p>
-                <a href="/contact" className="inline-block px-8 py-3 bg-white text-slate-900 font-bold rounded-full hover:scale-105 transition-transform">
-                    Contact Support
-                </a>
+      <div className="mx-auto max-w-3xl space-y-14 px-5 pb-28 sm:px-8">
+        {SECTIONS.map((section) => (
+          <section key={section.title}>
+            <h2 className="text-sm font-medium text-foreground/45">{section.title}</h2>
+            <div className="mt-3 border-t border-foreground/[0.08]">
+              {section.faqs.map((faq) => (
+                <FAQItem key={faq.q} faq={faq} large />
+              ))}
             </div>
-        </div>
-      </main>
-
-      <PublicFooter />
-    </div>
+          </section>
+        ))}
+        <p className="text-[15px] text-foreground/55">
+          Didn&apos;t find it?{" "}
+          <Link href="/contact" className="text-foreground/85 underline decoration-foreground/25 underline-offset-4">
+            Email us
+          </Link>
+          .
+        </p>
+      </div>
+    </PublicPage>
   );
 }

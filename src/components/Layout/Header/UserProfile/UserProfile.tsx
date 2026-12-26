@@ -11,7 +11,9 @@ import {
   DropdownMenuTrigger,
 } from "@telephotos/ui";
 import { Skeleton } from "@telephotos/ui/Skeleton";
-import { LogOut } from "lucide-react";
+import { CONFIG } from "@telephotos/utils/config";
+import { Cookie, LogOut } from "lucide-react";
+import { resetAdConsent } from "../../../Consent";
 import { useRouter } from "next/navigation";
 import useUserProfile from "./useUserProfile";
 
@@ -61,6 +63,14 @@ const UserProfile: React.FC = () => {
           </div>
         </div>
         <DropdownMenuSeparator className="mx-0 bg-foreground/[0.08]" />
+        {CONFIG.ADS_ENABLED && (
+          <DropdownMenuItem
+            onClick={resetAdConsent}
+            className="gap-2.5 rounded-xl px-2.5 py-2 text-foreground/80 hover:bg-foreground/[0.06] focus:bg-foreground/[0.06]"
+          >
+            <Cookie className="h-4 w-4" aria-hidden="true" /> Cookie settings
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem
           onClick={handleLogout}
           className="gap-2.5 rounded-xl px-2.5 py-2 text-red-400 hover:bg-red-500/10 focus:bg-red-500/10"

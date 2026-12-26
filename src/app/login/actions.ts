@@ -37,6 +37,26 @@ export async function verifyOTP(
 }
 
 export async function logout() {
-  (await cookies()).delete("telephotos_access_token");
-  (await cookies()).delete("telephotos_refresh_token");
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get("telephotos_access_token")?.value;
+  const baseURL = process.env.NEXT_PUBLIC_BASE_BACKEND_URL;
+
+  // End the Telegram session and remove it from the server, not just the browser cookies.
+  // Best effort: the user is logged out locally either way.
+  if (accessToken && baseURL) {
+    try {
+      const response = await fetch(`${baseURL}/logout`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+        body: "{}",
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!response.ok) console.error(`Backend logout failed with HTTP ${response.status}`);
+    } catch (error) {
+      console.error("Backend logout failed:", error);
+    }
+  }
+
+  cookieStore.delete("telephotos_access_token");
+  cookieStore.delete("telephotos_refresh_token");
 }

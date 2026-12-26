@@ -7,7 +7,6 @@ import {
   getPhotoVideoThumbnailURL,
   getVideoStreamURL,
 } from "@telephotos/services/media";
-import { CONFIG } from "@telephotos/utils/config";
 import {
   ChevronLeft,
   ChevronRight,
@@ -24,6 +23,7 @@ import {
 } from "lucide-react";
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AdBanner728x90Carousel } from "../../components/AdBanner728x90Carousel";
+import { useAdsAllowed } from "../Consent";
 import type { MediaItem, MediaViewerProps, Zoom } from "./types";
 
 const MAX_SCALE = 5;
@@ -114,7 +114,9 @@ const MediaViewer = ({
   const [controlsVisible, setControlsVisible] = useState(true);
   const [showInfo, setShowInfo] = useState(false);
   const [showFilmstrip, setShowFilmstrip] = useState(false);
-  const [showAd, setShowAd] = useState(CONFIG.ADS_ENABLED);
+  const adsAllowed = useAdsAllowed();
+  const [adDismissed, setAdDismissed] = useState(false);
+  const showAd = adsAllowed && !adDismissed;
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [showSlowLoader, setShowSlowLoader] = useState(false);
@@ -735,7 +737,7 @@ const MediaViewer = ({
                 type="button"
                 onClick={download}
                 disabled={isDownloading || current.kind !== "photo"}
-                aria-label="Download original"
+                aria-label="Download photo"
                 title="Download"
                 className={iconButton}
               >
@@ -818,7 +820,7 @@ const MediaViewer = ({
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setShowAd(false);
+                    setAdDismissed(true);
                   }}
                   className="relative z-20 -mb-2 rounded-full bg-black/20 p-1 text-white/40 backdrop-blur-sm transition-colors hover:bg-black/50 hover:text-white"
                   aria-label="Close advertisement"
