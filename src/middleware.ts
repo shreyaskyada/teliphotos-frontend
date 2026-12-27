@@ -14,7 +14,9 @@ const publicRoutes = [
   "/faq",
   "/terms",
   "/privacy",
-  "/contact"
+  "/contact",
+  "/cookies",
+  "/delete-account"
 ];
 const publicPrefixes = ["/blog"];
 const publicFilePatterns = /\.(js|css|png|jpg|jpeg|gif|webp|svg|ico|woff|woff2|txt|xml)$/i;

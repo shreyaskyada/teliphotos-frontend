@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function BlogPost1() {
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-200">
+    <div className="min-h-screen bg-shell text-slate-200">
       <PublicNavbar />
       
       <main className="pt-32 pb-24 px-6 max-w-3xl mx-auto space-y-16">

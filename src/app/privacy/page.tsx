@@ -1,169 +1,268 @@
-import { PublicFooter } from "@telephotos/components/PublicFooter";
-import { PublicNavbar } from "@telephotos/components/PublicNavbar";
+import { PageHeader, Prose, PublicPage } from "@telephotos/components/PublicPage";
+import Link from "next/link";
+
+const EMAIL = "telephotos.app@gmail.com";
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-200">
-      <PublicNavbar />
-
-      <main className="pt-32 pb-24 px-6 max-w-4xl mx-auto space-y-8">
-        <h1 className="text-4xl font-bold text-white mb-6">Privacy Policy</h1>
-        <p className="text-slate-400">Last updated: December 18, 2026</p>
-
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">1. Introduction</h2>
-          <p className="text-slate-400 leading-relaxed">
-            Welcome to Telephotos (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We operate the website telephotos.app (the &quot;Service&quot;). We respect your privacy and are committed to protecting your personal data. This Privacy Policy explains, in plain terms, what information we collect, why we collect it, how long we keep it, who we share it with, and the rights you have over it.
+    <PublicPage>
+      <PageHeader
+        eyebrow="Last updated December 26, 2026"
+        title="Privacy policy"
+        intro={
+          <p>
+            This explains what Telephotos stores, why, for how long, who else is involved, and what you can
+            ask us to do with it. We&apos;ve tried to keep it readable.
           </p>
-          <p className="text-slate-400 leading-relaxed">
-            Telephotos is an independent, unofficial app built on the Telegram API. It is not affiliated with, endorsed by, or sponsored by Telegram.
-          </p>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">2. What Our Service Does</h2>
-          <p className="text-slate-400 leading-relaxed">
-            Telephotos is a photo gallery application that works with Telegram. When you use our Service:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li>You log in using your Telegram account.</li>
-            <li>You can create Telegram channels through our interface to organize your photos.</li>
-            <li>You can upload photos and videos, which are stored in your own Telegram channels.</li>
-            <li>Our Service provides a gallery view to browse the media in those channels.</li>
+        }
+      />
+      <Prose>
+        <div className="rounded-2xl border border-foreground/10 bg-panel p-6 text-[15px]">
+          <p className="!mt-0 font-medium text-foreground">The short version</p>
+          <ul>
+            <li>Your photos are stored in your own Telegram channels. We don&apos;t keep copies.</li>
+            <li>
+              We store your phone number, your Telegram user ID and username, an encrypted Telegram login
+              session, and basic details about your channels and photos.
+            </li>
+            <li>Uploads pass through our server and are deleted once Telegram has them. Thumbnails are deleted after about an hour.</li>
+            <li>Ads only load if you allow ad cookies. Your photos are never used for ads or AI training, and we don&apos;t sell data.</li>
+            <li>
+              You can log out, end the session in Telegram, and ask us to delete everything. See{" "}
+              <Link href="/delete-account">delete your data</Link>.
+            </li>
           </ul>
-          <p className="text-slate-400 leading-relaxed">
-            <strong>Important:</strong> Your original photos and videos are stored permanently in your own Telegram channels, not on our servers. To make the gallery work, our servers do process your media briefly, as described in Section 3. We never sell your photos, never use them for advertising, and never use them to train artificial intelligence or machine-learning models.
-          </p>
-        </section>
+        </div>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">3. Data We Collect</h2>
-          <p className="text-slate-400 leading-relaxed">
-            We collect and store the following information:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li><strong>Telegram Account Information:</strong> Your phone number and Telegram account identifiers (such as your user ID and username), as provided during Telegram login.</li>
-            <li><strong>Telegram Login Session:</strong> When you log in, Telegram creates an authorized session for Telephotos, similar to logging in to Telegram on a new device. We store this session on our servers so the Service can act on your behalf, including in the background (for example, to generate thumbnails). A Telegram session technically grants access to your Telegram account. We only use it to create, list, and delete the channels you manage through Telephotos, and to upload, list, download, and delete media in those channels. We do not read your private chats, contacts, or messages outside those channels. You can end this session at any time by logging out of Telephotos or from Telegram &rarr; Settings &rarr; Devices.</li>
-            <li><strong>Channel Metadata:</strong> Information about the channels you create through our Service, such as the channel ID, the access identifier Telegram issues for it, and the channel name.</li>
-            <li><strong>Photo and Video Metadata:</strong> Reference information such as Telegram message and file IDs, file types, dimensions, upload timestamps, and related media details returned by Telegram, which allow us to display your gallery.</li>
-            <li><strong>Media While It Is Being Processed:</strong> When you upload a file, it passes through our servers on its way to Telegram and is temporarily saved to disk while it is prepared (for example, HEIC photos are converted to JPEG so they display everywhere). These temporary files are deleted once the upload to Telegram finishes. To make the gallery load quickly, we also generate small preview thumbnails and cache them with our storage provider for about one hour before they are automatically deleted. This processing is fully automated; we do not manually view your media.</li>
-            <li><strong>Technical Data:</strong> IP address, browser type, device information, and usage data such as pages visited, collected through server logs and privacy-friendly website analytics. Server logs are rotated automatically and kept only as long as needed for troubleshooting and security.</li>
-          </ul>
-        </section>
+        <h2 id="who">1. Who we are</h2>
+        <p>
+          Telephotos (&ldquo;we&rdquo;, &ldquo;us&rdquo;) runs the website and web app at telephotos.app (the
+          &ldquo;Service&rdquo;) and decides how the personal data described here is used. You can reach us
+          at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        </p>
+        <p>
+          Telephotos is an independent app built on the Telegram API. It isn&apos;t made, endorsed or
+          sponsored by Telegram. Your use of Telegram itself is covered by{" "}
+          <a href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">Telegram&apos;s privacy policy</a>.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">4. How We Use Your Data</h2>
-          <p className="text-slate-400 leading-relaxed">
-            We use the collected data for the following purposes:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li>To authenticate you via your Telegram account and provide access to the Service.</li>
-            <li>To upload, organize, and display the media in your Telegram channels.</li>
-            <li>To generate thumbnails and keep the gallery fast.</li>
-            <li>To keep the Service secure, prevent abuse, and fix problems.</li>
-            <li>To measure and improve the Service.</li>
-            <li>To show advertisements that keep the Service free (see Section 7).</li>
-            <li>To comply with legal obligations.</li>
-          </ul>
-          <p className="text-slate-400 leading-relaxed">
-            Where data protection laws require a legal basis, we rely on: performing our agreement with you (providing the Service), our legitimate interests (security, troubleshooting, and improving the Service), your consent (personalized advertising where consent is required), and compliance with legal obligations. We do not sell your personal data.
-          </p>
-        </section>
+        <h2 id="collect">2. What we collect</h2>
+        <h3>Account details</h3>
+        <p>
+          When you log in: your phone number, and the Telegram user ID and username Telegram returns. We use
+          these to recognise you and keep your channels attached to your account.
+        </p>
+        <h3>Your Telegram login session</h3>
+        <p>
+          Logging in creates a Telegram session for Telephotos, like logging in on a new device. We store it
+          on our server, encrypted, so the Service can act for you, including in the background (for example,
+          to make thumbnails after an upload). A Telegram session technically gives access to your account.
+          We only use it to create, list and delete the channels you manage in Telephotos, and to upload,
+          list, download and delete photos in those channels. We don&apos;t read your chats, contacts or any
+          messages outside those channels. You can end the session at any time by logging out, or in
+          Telegram under Settings → Devices.
+        </p>
+        <h3>Channel and photo details</h3>
+        <p>
+          For channels you create through Telephotos: the channel ID, the access value Telegram issues for
+          it, and its name. For photos: Telegram message and file IDs, file type, dimensions and upload time.
+          This is what lets us show your gallery.
+        </p>
+        <h3>Photos while they&apos;re being handled</h3>
+        <p>
+          When you upload, the file passes through our server on its way to Telegram and is briefly saved to
+          disk while it&apos;s sent (and, where needed, while a preview copy is made). It&apos;s deleted once
+          the upload finishes. When you open a photo, our server fetches it from Telegram and passes it to
+          your browser without saving it. To keep the grid fast, we make small thumbnails and store them with
+          our storage provider; each one is deleted automatically after about an hour. All of this is
+          automated. Nobody views your photos.
+        </p>
+        <h3>Technical data</h3>
+        <p>
+          Like most websites, our servers record technical information such as IP address, browser and device
+          type, the requests made and error details. We use it to keep the Service running, investigate
+          problems and prevent abuse. We also count page views with Vercel Web Analytics, which doesn&apos;t use
+          cookies.
+        </p>
+        <h3>Things stored in your browser</h3>
+        <p>
+          Login cookies, your ad-cookie choice and small preferences such as thumbnail size. The{" "}
+          <Link href="/cookies">cookie policy</Link> lists each one.
+        </p>
+        <h3>Emails you send us</h3>
+        <p>If you email us, we keep the conversation so we can reply and follow up.</p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">5. Data Security</h2>
-          <p className="text-slate-400 leading-relaxed">
-            We take reasonable technical and organizational measures to protect your data. Connections to our Service use encrypted HTTPS, Telegram login sessions are encrypted at rest on our servers, access to our systems is restricted, and cached thumbnails are deleted automatically. However, no method of transmission over the Internet or electronic storage is 100% secure. Your original media is stored in your Telegram channels and is also subject to Telegram&apos;s security measures. Telephotos is not an end-to-end encrypted service. If a data breach affects your personal data, we will notify you and the relevant authorities where the law requires it.
-          </p>
-        </section>
+        <h2 id="use">3. How we use it, and why we&apos;re allowed to</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>What for</th>
+              <th>Legal basis (where the law asks for one)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Logging you in, uploading, showing and deleting your photos</td>
+              <td>Providing the Service you asked for (contract)</td>
+            </tr>
+            <tr>
+              <td>Making thumbnails so the gallery is usable</td>
+              <td>Providing the Service (contract)</td>
+            </tr>
+            <tr>
+              <td>Security, preventing abuse, fixing errors</td>
+              <td>Our legitimate interest in a working, safe Service</td>
+            </tr>
+            <tr>
+              <td>Counting page views to improve the Service</td>
+              <td>Legitimate interest (no cookies, no profiles)</td>
+            </tr>
+            <tr>
+              <td>Loading ads that use cookies</td>
+              <td>Your consent, which you can withdraw at any time</td>
+            </tr>
+            <tr>
+              <td>Answering your emails and requests</td>
+              <td>Legitimate interest, or a legal obligation for rights requests</td>
+            </tr>
+            <tr>
+              <td>Meeting legal requirements</td>
+              <td>Legal obligation</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>We don&apos;t sell personal data, and we never use your photos for advertising or to train AI models.</p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">6. Third-Party Services</h2>
-          <p className="text-slate-400 leading-relaxed">
-            We share data only with the service providers we need to run the Service, and only for that purpose:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li><strong>Telegram:</strong> We use Telegram&apos;s API to log you in and to store and retrieve the media in your channels. Your use of Telegram is subject to <a href="https://telegram.org/privacy" className="text-violet-400 hover:text-cyan-400 transition-colors underline" target="_blank" rel="noopener noreferrer">Telegram&apos;s Privacy Policy</a>.</li>
-            <li><strong>Infrastructure providers:</strong> We use hosting, database, job-queue, and storage providers (including Cloudflare for temporary thumbnail storage and Vercel for website hosting and analytics) to operate the Service. They process data on our behalf and may store it outside your country.</li>
-            <li><strong>Advertising partners:</strong> Third-party advertising networks display banner ads on the Service (see Section 7). We never share your photos, videos, or Telegram session with advertising partners.</li>
-            <li><strong>Legal requirements:</strong> We may disclose information if required by law, or to protect the rights, safety, and security of our users, the public, or the Service.</li>
-          </ul>
-        </section>
+        <h2 id="ads">4. Ads and cookies</h2>
+        <p>
+          Telephotos is free because the gallery shows banner ads from third-party ad networks. The first time
+          ads could appear, we ask whether those partners may use cookies. If you say no, no ad scripts are
+          loaded. If you say yes, ad networks may use cookies and similar technology to choose and measure
+          ads, including based on your visits to other websites. Ads are never chosen based on your photos,
+          and ad partners never receive your photos, your Telegram session or your phone number.
+        </p>
+        <p>
+          You can change your choice at any time from <strong>Cookie settings</strong> in the account menu, or
+          on the <Link href="/cookies">cookie policy</Link> page. You can also opt out of personalised ads from
+          many networks at{" "}
+          <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>{" "}
+          and{" "}
+          <a href="https://www.youronlinechoices.eu" target="_blank" rel="noopener noreferrer">youronlinechoices.eu</a>.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">7. Advertising, Cookies and Tracking</h2>
-          <p className="text-slate-400 leading-relaxed">
-            Telephotos is free because it shows advertisements. Banner ads from third-party advertising networks may appear across the Service, including inside the gallery. Ads are never based on the content of your photos.
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li><strong>Essential Storage:</strong> Required for the Service to function, such as the authentication tokens that keep you logged in.</li>
-            <li><strong>Advertising Cookies:</strong> Third-party advertising networks may use cookies and similar technologies to serve ads based on your prior visits to this and other websites. You can opt out of personalized advertising from many vendors at <a href="https://www.aboutads.info/choices" className="text-violet-400 hover:text-cyan-400 transition-colors underline" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.</li>
-            <li><strong>Analytics:</strong> We use Vercel Web Analytics to count page views. It does not use cookies.</li>
-          </ul>
-          <p className="text-slate-400 leading-relaxed">
-            Where the law requires it (for example, in the European Economic Area, the United Kingdom, and Switzerland), we ask for your consent before personalized ads are shown, and you can change your choice at any time. You can also block or delete cookies through your browser settings.
-          </p>
-        </section>
+        <h2 id="share">5. Who else is involved</h2>
+        <ul>
+          <li>
+            <strong>Telegram</strong>, to log you in and to store and fetch the photos in your channels.
+          </li>
+          <li>
+            <strong>Infrastructure providers</strong> that run the Service for us: website hosting and analytics
+            (Vercel), server hosting, our database and job queue, and Cloudflare for temporary thumbnail
+            storage. They only process data on our instructions.
+          </li>
+          <li>
+            <strong>Ad networks</strong>, only if you allow ad cookies, and only as described in section 4.
+          </li>
+          <li>
+            <strong>Authorities</strong>, if the law requires it, or to protect the safety of users, the public
+            or the Service.
+          </li>
+        </ul>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">8. Data Retention</h2>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li><strong>Telegram login sessions:</strong> kept until you log out. Logging out ends the session with Telegram and removes it from our records.</li>
-            <li><strong>Account, channel, and media metadata:</strong> kept for as long as your account is active, or until you ask us to delete it.</li>
-            <li><strong>Temporary upload files:</strong> deleted as soon as the upload to Telegram finishes.</li>
-            <li><strong>Cached thumbnails:</strong> deleted automatically after about one hour.</li>
-            <li><strong>Server logs:</strong> rotated automatically.</li>
-          </ul>
-          <p className="text-slate-400 leading-relaxed">
-            To delete your data, contact us at the email address below and we will remove the data stored in our systems. Photos in your Telegram channels are managed by you through Telegram directly and stay there unless you delete them.
-          </p>
-        </section>
+        <h2 id="transfers">6. Where data is processed</h2>
+        <p>
+          Our providers may store and process data in countries other than yours, including outside India,
+          the European Economic Area and the UK. Where the law requires it, we rely on the safeguards those
+          providers offer for international transfers, such as standard contractual clauses.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">9. Your Rights</h2>
-          <p className="text-slate-400 leading-relaxed">
-            Depending on your location (including under the EU and UK GDPR and India&apos;s Digital Personal Data Protection Act, 2023), you may have the following rights regarding your personal data:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li>The right to access the personal data we hold about you.</li>
-            <li>The right to request correction of inaccurate data.</li>
-            <li>The right to request deletion of your data.</li>
-            <li>The right to object to or restrict processing of your data.</li>
-            <li>The right to receive your data in a portable format.</li>
-            <li>The right to withdraw consent at any time, where we rely on consent.</li>
-            <li>The right to file a complaint with your data protection authority (for example, your EU or UK supervisory authority, or the Data Protection Board of India).</li>
-          </ul>
-          <p className="text-slate-400 leading-relaxed">
-            To exercise any of these rights or to raise a grievance, please contact us at the email address provided below. We aim to respond within 30 days.
-          </p>
-        </section>
+        <h2 id="retention">7. How long we keep it</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Kept for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Telegram login session</td>
+              <td>Until you log out on that device, or the session is ended in Telegram</td>
+            </tr>
+            <tr>
+              <td>Account, channel and photo details</td>
+              <td>While your account exists, or until you ask us to delete them</td>
+            </tr>
+            <tr>
+              <td>Uploaded files on our server</td>
+              <td>Until the upload to Telegram finishes</td>
+            </tr>
+            <tr>
+              <td>Thumbnails</td>
+              <td>About one hour</td>
+            </tr>
+            <tr>
+              <td>Server logs</td>
+              <td>As long as needed to investigate errors and abuse</td>
+            </tr>
+            <tr>
+              <td>Emails with us</td>
+              <td>As long as needed to handle your request</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Photos in your Telegram channels are yours to manage in Telegram. They stay there until you delete
+          them, whether or not you use Telephotos.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">10. Children&apos;s Privacy</h2>
-          <p className="text-slate-400 leading-relaxed">
-            Our Service is intended only for people aged 18 or older. We do not knowingly collect personal data from anyone under 18. If we become aware that we have collected data from someone under 18, we will take steps to delete that information.
-          </p>
-        </section>
+        <h2 id="security">8. Security</h2>
+        <p>
+          Connections to the Service use HTTPS. Telegram sessions are encrypted at rest, access to our systems
+          is restricted, and temporary files and thumbnails are deleted automatically. No system is perfectly
+          secure, and Telephotos is not end-to-end encrypted. If a breach affects your personal data, we will
+          tell you and the relevant authorities where the law requires it.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">11. Changes to This Policy</h2>
-          <p className="text-slate-400 leading-relaxed">
-            We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date. We encourage you to review this Privacy Policy periodically.
-          </p>
-        </section>
+        <h2 id="rights">9. Your rights</h2>
+        <p>
+          Depending on where you live (for example under the EU or UK GDPR, or India&apos;s Digital Personal
+          Data Protection Act, 2023), you can ask us to:
+        </p>
+        <ul>
+          <li>tell you what personal data we hold about you and give you a copy;</li>
+          <li>correct data that&apos;s wrong;</li>
+          <li>delete your data;</li>
+          <li>restrict or object to how we use it;</li>
+          <li>give you your data in a portable format;</li>
+          <li>withdraw consent, for example for ad cookies, without affecting anything done before.</li>
+        </ul>
+        <p>
+          Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> from any address and tell us your Telegram phone number
+          or username so we can find your account. We reply within 30 days. You can also complain to your
+          data protection authority, such as your EU or UK supervisory authority or the Data Protection Board
+          of India.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">12. Contact Us</h2>
-          <p className="text-slate-400 leading-relaxed">
-            If you have any questions about this Privacy Policy, want to exercise your rights, or have a grievance about how we handle your data, please contact us at:
-          </p>
-          <p className="text-slate-400 leading-relaxed">
-            Email: <a href="mailto:telephotos.app@gmail.com" className="text-violet-400 hover:text-cyan-400 transition-colors underline">telephotos.app@gmail.com</a>
-          </p>
-        </section>
-      </main>
+        <h2 id="children">10. Age limit</h2>
+        <p>
+          Telephotos is only for people aged 18 or over. We don&apos;t knowingly collect data from anyone
+          younger, and we delete it if we find out we have.
+        </p>
 
-      <PublicFooter />
-    </div>
+        <h2 id="changes">11. Changes</h2>
+        <p>
+          If we change this policy, we&apos;ll update the date at the top. If a change affects you
+          significantly, we&apos;ll also let you know in the app before it takes effect.
+        </p>
+
+        <h2 id="contact">12. Contact and grievances</h2>
+        <p>
+          For questions, requests or complaints about your data, including grievances under Indian law, email{" "}
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We aim to acknowledge messages within a few days and resolve
+          them within 30 days.
+        </p>
+      </Prose>
+    </PublicPage>
   );
 }

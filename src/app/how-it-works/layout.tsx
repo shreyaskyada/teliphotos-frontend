@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'How it Works',
-  description: 'Find out how Telephotos transforms your private Telegram channels into a fast, infinite, and secure personal photo gallery in three simple steps.',
+  description: 'Step by step: how Telephotos logs you in, creates private Telegram channels, uploads your originals and makes thumbnails.',
   openGraph: {
     images: [{ url: '/api/og?title=How%20it%20Works', width: 1200, height: 630, alt: 'How it Works' }],
     title: 'How it Works',
-    description: 'Find out how Telephotos transforms your private Telegram channels into a fast, infinite, and secure personal photo gallery in three simple steps.',
+    description: 'Step by step: how Telephotos logs you in, creates private Telegram channels, uploads your originals and makes thumbnails.',
     url: 'https://telephotos.app/how-it-works',
   },
   twitter: {

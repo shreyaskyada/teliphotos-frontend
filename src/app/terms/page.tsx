@@ -1,190 +1,173 @@
-import { PublicFooter } from "@telephotos/components/PublicFooter";
-import { PublicNavbar } from "@telephotos/components/PublicNavbar";
+import { PageHeader, Prose, PublicPage } from "@telephotos/components/PublicPage";
+import Link from "next/link";
+
+const EMAIL = "telephotos.app@gmail.com";
 
 export default function TermsOfService() {
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-200">
-      <PublicNavbar />
+    <PublicPage>
+      <PageHeader
+        eyebrow="Last updated December 26, 2026"
+        title="Terms of service"
+        intro={<p>The rules for using Telephotos. By using the Service you agree to them, so please read them.</p>}
+      />
+      <Prose>
+        <h2 id="agreement">1. Agreement</h2>
+        <p>
+          These terms apply when you use Telephotos at telephotos.app (the &ldquo;Service&rdquo;). By using it
+          you agree to these terms and to our <Link href="/privacy">privacy policy</Link>. If you don&apos;t
+          agree, please don&apos;t use the Service.
+        </p>
 
-      <main className="pt-32 pb-24 px-6 max-w-4xl mx-auto space-y-8">
-        <h1 className="text-4xl font-bold text-white mb-6">Terms of Service</h1>
-        <p className="text-slate-400">Last updated: December 18, 2026</p>
+        <h2 id="service">2. What the Service does</h2>
+        <p>Telephotos is a photo gallery that works with your Telegram account. It lets you:</p>
+        <ul>
+          <li>log in with your Telegram account;</li>
+          <li>create private Telegram channels to use as albums;</li>
+          <li>upload photos to those channels;</li>
+          <li>browse, view, download and delete the photos in them.</li>
+        </ul>
+        <p>
+          Your photos are stored in your own Telegram channels. We don&apos;t keep permanent copies and
+          don&apos;t claim any ownership of them. Our servers handle your photos briefly to provide the
+          Service, as the privacy policy explains.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">1. Agreement to Terms</h2>
-          <p className="text-slate-400 leading-relaxed">
-            By accessing or using Telephotos at telephotos.app (the &quot;Service&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;) and our <a href="/privacy" className="text-violet-400 hover:text-cyan-400 transition-colors underline">Privacy Policy</a>. If you do not agree to these Terms, you should not use the Service.
-          </p>
-        </section>
+        <h2 id="unofficial">3. Not a Telegram product</h2>
+        <p>
+          Telephotos is an independent app built on the Telegram API. It isn&apos;t made, endorsed or
+          sponsored by Telegram, and &ldquo;Telegram&rdquo; is a trademark of its owner. Telegram can change or
+          restrict its API at any time, which may affect or end the Service.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">2. Description of Service</h2>
-          <p className="text-slate-400 leading-relaxed">
-            Telephotos is a photo gallery application that integrates with Telegram. The Service allows you to:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li>Log in using your Telegram account.</li>
-            <li>Create Telegram channels for organizing your photos.</li>
-            <li>Upload photos and videos to your personal Telegram channels through our interface.</li>
-            <li>Browse and view the media in your Telegram channels in a gallery format.</li>
-          </ul>
-          <p className="text-slate-400 leading-relaxed">
-            Your original files are stored in your own Telegram channels. Telephotos does not keep permanent copies of your media and does not claim ownership of it. Our servers process your media briefly to provide the Service, as described in our <a href="/privacy" className="text-violet-400 hover:text-cyan-400 transition-colors underline">Privacy Policy</a>.
-          </p>
-        </section>
+        <h2 id="eligibility">4. Who can use it</h2>
+        <p>
+          You must be at least 18 and allowed to use Telegram under Telegram&apos;s own terms. By using the
+          Service you confirm both.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">3. Unofficial App</h2>
-          <p className="text-slate-400 leading-relaxed">
-            Telephotos is an independent, unofficial app built on the Telegram API. It is not affiliated with, endorsed by, or sponsored by Telegram. &quot;Telegram&quot; is a trademark of its respective owner. Telegram may change or restrict its API or services at any time, which may affect or end the availability of Telephotos.
-          </p>
-        </section>
+        <h2 id="account">5. Your account and login</h2>
+        <p>
+          Logging in creates a Telegram session for Telephotos, which you can see and end in Telegram under
+          Settings → Devices, or by logging out of Telephotos. You are responsible for:
+        </p>
+        <ul>
+          <li>keeping your Telegram account and devices secure;</li>
+          <li>everything done through your account;</li>
+          <li>telling us promptly if you think someone else is using it.</li>
+        </ul>
+        <p>
+          We never ask for your Telegram cloud password. We store the session Telegram issues so the Service
+          can work, and use it only as the privacy policy describes.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">4. Eligibility</h2>
-          <p className="text-slate-400 leading-relaxed">
-            You must be at least 18 years old to use the Service. By using the Service, you confirm that you meet this requirement and that you are allowed to use Telegram under Telegram&apos;s own terms.
-          </p>
-        </section>
+        <h2 id="conduct">6. What you agree not to do</h2>
+        <ul>
+          <li>Upload photos you don&apos;t own or don&apos;t have the right to use.</li>
+          <li>
+            Upload illegal content, including child sexual abuse material, intimate images shared without
+            consent, or anything that infringes someone else&apos;s rights.
+          </li>
+          <li>Upload content that is harmful, threatening or obscene.</li>
+          <li>Use the Service for spam, phishing or malware.</li>
+          <li>Break Telegram&apos;s terms or any law that applies to you.</li>
+          <li>Try to disrupt, overload, reverse-engineer or break into the Service.</li>
+        </ul>
+        <p>
+          We may suspend access and report content to the authorities where the law requires it.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">5. User Accounts and Telegram Login</h2>
-          <p className="text-slate-400 leading-relaxed">
-            To use the Service, you must log in with a valid Telegram account. Logging in creates a Telegram session for Telephotos, which you can see and end at any time in Telegram &rarr; Settings &rarr; Devices, or by logging out of Telephotos. You are responsible for:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li>Maintaining the security of your Telegram account and devices.</li>
-            <li>All activities that occur under your account.</li>
-            <li>Immediately notifying us if you suspect any unauthorized use of your account.</li>
-          </ul>
-          <p className="text-slate-400 leading-relaxed">
-            We never ask for or store your Telegram cloud password. We store the login session Telegram issues so that the Service can work, and we use it only as described in our <a href="/privacy" className="text-violet-400 hover:text-cyan-400 transition-colors underline">Privacy Policy</a>.
-          </p>
-        </section>
+        <h2 id="ip">7. Ownership</h2>
+        <p>
+          The Service itself, including its design and code, belongs to Telephotos. Your photos remain
+          entirely yours. You give us only the limited permission needed to transfer, process and display them
+          to you so the Service works.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">6. User Responsibilities</h2>
-          <p className="text-slate-400 leading-relaxed">
-            When using our Service, you agree to:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li>Only upload photos and videos that you own or have the right to use.</li>
-            <li>Not upload illegal content, including child sexual abuse material, non-consensual intimate imagery, or content that infringes someone else&apos;s rights.</li>
-            <li>Not upload harmful, obscene, or otherwise objectionable content.</li>
-            <li>Not use the Service for spamming, phishing, or distributing malware.</li>
-            <li>Comply with Telegram&apos;s Terms of Service and any applicable laws.</li>
-            <li>Not attempt to disrupt, interfere with, or compromise the Service&apos;s infrastructure.</li>
-          </ul>
-          <p className="text-slate-400 leading-relaxed">
-            We may suspend access and report content to the relevant authorities where the law requires it.
-          </p>
-        </section>
+        <h2 id="copyright">8. Copyright and abuse reports</h2>
+        <p>
+          If you think content handled through the Service infringes your copyright or breaks the law, email{" "}
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a> with a description of the work or content, where it appears,
+          your contact details, and a statement that you believe in good faith the use isn&apos;t authorised
+          and that your notice is accurate. Because photos are stored in users&apos; Telegram channels, you can
+          also report them to Telegram. We may suspend accounts that repeatedly infringe.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">7. Intellectual Property</h2>
-          <p className="text-slate-400 leading-relaxed">
-            The Service, including its design, code, features, and content (excluding user-generated content), is owned by Telephotos and is protected by applicable intellectual property laws. You retain full ownership of the photos and videos you upload through the Service. You grant us only the limited permission needed to process, transmit, and display your media to you in order to provide the Service.
-          </p>
-        </section>
+        <h2 id="storage">9. Storage is Telegram&apos;s</h2>
+        <p>Your photos travel through our servers to your own Telegram channel. Telephotos does not:</p>
+        <ul>
+          <li>keep permanent copies or backups of your photos (temporary files and thumbnails are deleted automatically);</li>
+          <li>manually look at, edit or curate your photos;</li>
+          <li>share your photos with anyone, including advertisers.</li>
+        </ul>
+        <p>
+          You manage your photos through your Telegram account. If you delete them in Telegram, they disappear
+          from Telephotos too. Storage is subject to Telegram&apos;s limits and policies, such as file-size and
+          rate limits, which can change.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">8. Copyright Complaints</h2>
-          <p className="text-slate-400 leading-relaxed">
-            If you believe content handled through the Service infringes your copyright, email us at the address below with: a description of the work, where the content appears, your contact details, and a statement that you have a good-faith belief the use is unauthorized and that the information in your notice is accurate. Because media is stored in users&apos; Telegram channels, you may also report it to Telegram directly. We may suspend accounts that repeatedly infringe.
-          </p>
-        </section>
+        <h2 id="telegram-risk">10. Your Telegram account</h2>
+        <p>
+          Your Telegram account is governed by Telegram&apos;s terms, not ours. Telegram may rate-limit,
+          restrict or suspend accounts at its discretion, including accounts that upload a lot through
+          third-party apps. We aren&apos;t responsible for what Telegram does with your account. Keep your own
+          copy of anything you can&apos;t afford to lose.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">9. Photo Storage and Data</h2>
-          <p className="text-slate-400 leading-relaxed">
-            Your photos and videos are uploaded through our servers to your own Telegram channel. Telephotos does not:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li>Keep permanent copies or backups of your media on our servers (temporary files and cached thumbnails are deleted automatically).</li>
-            <li>Manually view, edit, or curate your media.</li>
-            <li>Share your media with third parties, including advertisers.</li>
-          </ul>
-          <p className="text-slate-400 leading-relaxed">
-            You are responsible for managing your media through your Telegram account. If you delete media from your Telegram channel, it will no longer be accessible through our Service. Storage is provided by Telegram and is subject to Telegram&apos;s limits and policies, such as file-size limits and rate limits, which may change at any time.
-          </p>
-        </section>
+        <h2 id="ads">11. Ads</h2>
+        <p>
+          The Service is free and paid for by banner ads from third-party ad networks shown in the gallery. Ad
+          networks only use cookies if you allow it; the <Link href="/cookies">cookie policy</Link> explains
+          how to choose. We don&apos;t sell your data, and ads are never based on your photos. We aren&apos;t
+          responsible for the content of third-party ads.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">10. Telegram Account Risks</h2>
-          <p className="text-slate-400 leading-relaxed">
-            Your Telegram account is governed by Telegram&apos;s terms, not ours. Telegram may rate-limit, restrict, or suspend accounts at its discretion, including accounts that upload large volumes of files through third-party apps. We are not responsible for any action Telegram takes on your account. Keep your own copies of anything you cannot afford to lose.
-          </p>
-        </section>
+        <h2 id="third-parties">12. Other services</h2>
+        <p>
+          The Service depends on Telegram and on other providers to run. Their own terms and policies apply to
+          your use of them, and we aren&apos;t responsible for their practices.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">11. Advertising and Monetization</h2>
-          <p className="text-slate-400 leading-relaxed">
-            The Service is free to use and is funded by advertising. We display <strong>banner ads from third-party advertising networks</strong> across the Service, including inside the gallery.
-          </p>
-          <p className="text-slate-400 leading-relaxed">
-            This is the only way we make money from the Service. We do not sell your data, and ads are never based on the content of your photos. Advertising partners may use cookies as described in our <a href="/privacy" className="text-violet-400 hover:text-cyan-400 transition-colors underline">Privacy Policy</a>.
-          </p>
-        </section>
+        <h2 id="disclaimer">13. No guarantees</h2>
+        <p>
+          The Service is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of any
+          kind. We don&apos;t guarantee that it will be uninterrupted, error-free or secure, that photos in your
+          Telegram channels will be preserved (Telegram stores them), or that it will suit your particular
+          needs.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">12. Third-Party Services</h2>
-          <p className="text-slate-400 leading-relaxed">
-            The Service relies on Telegram&apos;s API for authentication and storage, and on other third-party providers to operate. Your use of Telegram is subject to Telegram&apos;s terms and policies. We are not responsible for the practices or content of third-party services, including the content of third-party ads.
-          </p>
-        </section>
+        <h2 id="liability">14. Limitation of liability</h2>
+        <p>
+          As far as the law allows, Telephotos isn&apos;t liable for indirect, incidental, special,
+          consequential or punitive damages, including loss of data, profits or goodwill, arising from your use
+          of the Service. Nothing here limits liability that can&apos;t be limited by law.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">13. Disclaimers</h2>
-          <p className="text-slate-400 leading-relaxed">
-            The Service is provided &quot;as is&quot; and &quot;as available&quot; without warranties of any kind, either express or implied. We do not guarantee that:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-slate-400 leading-relaxed">
-            <li>The Service will be uninterrupted, error-free, or secure.</li>
-            <li>Any data stored in your Telegram channel will be preserved (this is managed by Telegram).</li>
-            <li>The Service will meet your specific requirements.</li>
-          </ul>
-        </section>
+        <h2 id="termination">15. Ending your use</h2>
+        <p>
+          You can stop at any time by logging out and ending the Telephotos session in Telegram, and ask us to
+          delete your data as described on <Link href="/delete-account">delete your data</Link>. We may suspend
+          or end your access if you break these terms. When an account ends, we delete its data from our
+          systems unless the law requires us to keep it. Your photos stay in your Telegram channels.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">14. Limitation of Liability</h2>
-          <p className="text-slate-400 leading-relaxed">
-            To the fullest extent permitted by law, Telephotos shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of data, profits, or goodwill, arising from your use of the Service. Nothing in these Terms limits any liability that cannot be limited under applicable law.
-          </p>
-        </section>
+        <h2 id="changes">16. Changes</h2>
+        <p>
+          We may update these terms. The date at the top shows the latest version. If you keep using the
+          Service after a change, you accept the updated terms.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">15. Termination</h2>
-          <p className="text-slate-400 leading-relaxed">
-            You can stop using the Service at any time by logging out and ending the Telephotos session in Telegram. We may terminate or suspend your access to the Service at our sole discretion, without prior notice, including if you breach these Terms. Upon termination, we will delete the data associated with your account from our systems, except where we must keep it to comply with the law. Your photos will remain in your Telegram channel, as we do not control them.
-          </p>
-        </section>
+        <h2 id="law">17. Governing law</h2>
+        <p>
+          These terms are governed by the laws of India, without regard to conflict-of-law rules. This
+          doesn&apos;t remove any mandatory consumer protections you have where you live.
+        </p>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">16. Changes to These Terms</h2>
-          <p className="text-slate-400 leading-relaxed">
-            We reserve the right to update or modify these Terms at any time. Changes will be effective when posted on this page with an updated &quot;Last updated&quot; date. Your continued use of the Service after any changes constitutes acceptance of the new Terms.
-          </p>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">17. Governing Law</h2>
-          <p className="text-slate-400 leading-relaxed">
-            These Terms shall be governed by and construed in accordance with the laws of India, without regard to conflict of law principles. This does not take away any mandatory consumer protections you have under the laws of the country where you live.
-          </p>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-white">18. Contact Us</h2>
-          <p className="text-slate-400 leading-relaxed">
-            If you have any questions about these Terms, or want to send a copyright or abuse report, please contact us at:
-          </p>
-          <p className="text-slate-400 leading-relaxed">
-            Email: <a href="mailto:telephotos.app@gmail.com" className="text-violet-400 hover:text-cyan-400 transition-colors underline">telephotos.app@gmail.com</a>
-          </p>
-        </section>
-      </main>
-
-      <PublicFooter />
-    </div>
+        <h2 id="contact">18. Contact</h2>
+        <p>
+          Questions about these terms, and copyright or abuse reports: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        </p>
+      </Prose>
+    </PublicPage>
   );
 }

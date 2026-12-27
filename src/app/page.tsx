@@ -1,334 +1,318 @@
 import { FAQItem } from "@telephotos/components/FAQItem";
-import { PublicFooter } from "@telephotos/components/PublicFooter";
-import { PublicNavbar } from "@telephotos/components/PublicNavbar";
-import {
-  ArrowRight,
-  Cloud,
-  FolderOpen,
-  ImagePlus,
-  LayoutGrid,
-  Lock,
-  Play,
-  Rocket,
-  ShieldCheck,
-  Sparkles
-} from "lucide-react";
-import Image from "next/image";
+import { HeroGallery } from "@telephotos/components/Landing/HeroGallery";
+import { StorageMath } from "@telephotos/components/Landing/StorageMath";
+import { PublicPage } from "@telephotos/components/PublicPage";
+import { ArrowRight, Check, Minus } from "lucide-react";
 import Link from "next/link";
 
-const BENTO_FEATURES = [
+const FACTS = [
   {
-    title: "Unlimited Storage",
-    description: "Leverage Telegram's incredibly generous cloud to store as many memories as you want without monthly fees.",
-    icon: Cloud,
-    gradient: "from-blue-500 to-cyan-500",
-    colSpan: "col-span-1 md:col-span-2",
+    title: "No storage cap",
+    body: "Telegram doesn't limit how much you keep. Single files can be up to 2 GB, or 4 GB with Telegram Premium.",
   },
   {
-    title: "Stunning Gallery UI",
-    description: "Forget endless chat scrolling. See your photos neatly arranged in a blazing fast, grid-based dashboard.",
-    icon: LayoutGrid,
-    gradient: "from-violet-500 to-purple-500",
-    colSpan: "col-span-1 md:col-span-1",
+    title: "Originals, untouched",
+    body: "Every upload is saved as the original file, plus a smaller copy so it looks right in a Telegram chat.",
   },
   {
-    title: "Absolute Privacy",
-    description: "We never keep permanent copies of your files. Your originals live in your private Telegram channels, and preview thumbnails expire within an hour.",
-    icon: ShieldCheck,
-    gradient: "from-emerald-400 to-green-600",
-    colSpan: "col-span-1 md:col-span-1",
+    title: "Also in your Telegram app",
+    body: "Each album is a private channel on your own account. Open Telegram on any device and the photos are there.",
+  },
+];
+
+const STEPS = [
+  {
+    title: "Log in with Telegram",
+    body: "Type your phone number, then the code Telegram sends you. Telephotos then shows up in Telegram under Settings → Devices, where you can end it whenever you like.",
   },
   {
-    title: "Channel Albums",
-    description: "Easily group your photos into Telegram channels. Use different channels for events, trips, or family memories.",
-    icon: FolderOpen,
-    gradient: "from-pink-500 to-rose-500",
-    colSpan: "col-span-1 md:col-span-2",
+    title: "Create a channel",
+    body: "A channel is an album. Telephotos creates it as a private channel on your account, so only you can see it. Make one per trip, per person, or one for everything.",
+  },
+  {
+    title: "Drop your photos in",
+    body: "Drag photos anywhere onto the page, or press Upload. JPEG, PNG, GIF and WebP all work. They appear in your gallery grouped by the day you added them.",
+  },
+];
+
+const WE_KEEP = [
+  "Your phone number, Telegram user ID and username, so we know it's you.",
+  "An encrypted Telegram login session, so the app can upload and load photos for you.",
+  "The names of the channels you create, and basic details of each photo such as its size and date.",
+  "Small thumbnails for about an hour, so the grid loads quickly. Then they're deleted.",
+];
+
+const WE_DONT = [
+  "Keep copies of your photos. Uploads pass through our server on the way to Telegram and are deleted once they arrive.",
+  "Read your chats, contacts or messages outside the channels you make here.",
+  "Sell your data, or use your photos to target ads or train AI.",
+];
+
+const LIMITS = [
+  "Photos only for now. Video uploads aren't supported yet.",
+  "No automatic phone backup yet. You upload from a browser, on your phone or your computer.",
+  "No search or face grouping yet.",
+  "Accounts with a Telegram two-step verification password can't log in yet.",
+  "Very large or very long images can't be uploaded, because of Telegram's own photo limits.",
+];
+
+const FAQS = [
+  {
+    q: "Is it really free? Who pays for the servers?",
+    a: "Yes, it's free. The gallery shows a few ads, and they pay for the servers. You decide whether ad partners may use cookies, and you can change your mind later.",
+  },
+  {
+    q: "Can you see my photos?",
+    a: "Nobody at Telephotos looks at your photos. Uploads pass through our server on the way to Telegram and are deleted when the upload finishes, and thumbnails are kept for about an hour. Telephotos isn't end-to-end encrypted, though: like any app you log in to with Telegram, our server holds a login session for your account. You can end it any time in Telegram under Settings → Devices.",
+  },
+  {
+    q: "Does Telephotos compress my photos?",
+    a: "No. The original file goes into your channel untouched. Telegram also gets a smaller copy so the photo shows normally in a chat. While you scroll, the gallery shows thumbnails, and opening a photo loads the large version. The original is always in your channel.",
+  },
+  {
+    q: "What happens if I stop using Telephotos?",
+    a: "Nothing is lost. Your photos live in channels on your Telegram account, not with us. Open Telegram and they're all there, full size, whether you keep using Telephotos or not.",
+  },
+  {
+    q: "If I delete something in Telephotos, is it gone from Telegram too?",
+    a: "Yes. Deleting photos or a whole channel in Telephotos deletes them in Telegram as well, and it can't be undone. The app asks you to confirm first.",
+  },
+  {
+    q: "Do I need to install anything?",
+    a: "No. It runs in any modern browser, on a phone or a computer.",
+  },
+  {
+    q: "Is Telephotos made by Telegram?",
+    a: "No. It's an independent app that uses Telegram's public API.",
   },
 ];
 
 export default function LandingPage() {
-
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-200 overflow-x-hidden selection:bg-violet-500/30">
-      {/* Background Ambience */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-violet-600/20 blur-[120px] rounded-full mix-blend-screen" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[50%] bg-cyan-600/20 blur-[120px] rounded-full mix-blend-screen" />
-        <div className="absolute top-[40%] left-[20%] w-[60%] h-[40%] bg-blue-600/10 blur-[100px] rounded-full mix-blend-screen animate-pulse duration-[10000ms]" />
-        
-        {/* subtle grid patterns */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] opacity-60"></div>
-      </div>
-
+    <PublicPage>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "Telephotos",
-            "operatingSystem": "Web",
-            "applicationCategory": "UtilitiesApplication, Photography",
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            },
-            "description": "Transform your Telegram account into a free photo storage cloud gallery. Upload, organize, and view uncompressed memories for free without server fees.",
-            "url": "https://telephotos.app",
-            "image": "https://telephotos.app/logo.png"
-          })
+            "@type": "WebApplication",
+            name: "Telephotos",
+            operatingSystem: "Any (web browser)",
+            applicationCategory: "PhotographyApplication",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            description:
+              "A free photo gallery that stores your photos in private channels on your own Telegram account.",
+            url: "https://telephotos.app",
+            image: "https://telephotos.app/logo.png",
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQS.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }),
         }}
       />
 
-      {/* Navigation */}
-      <PublicNavbar />
-
-      {/* Hero Section */}
-      <section className="relative z-10 pt-40 pb-20 px-6 max-w-7xl mx-auto flex flex-col items-center text-center header-content">
-        <div
-           className="animate-fade-in-up inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-violet-300 text-sm font-medium mb-8 hover:bg-white/10 transition-colors cursor-pointer"
-        >
-          <Sparkles className="w-4 h-4" />
-          <span>The Ultimate Free Photo Storage Cloud</span>
+      {/* Hero */}
+      <section className="mx-auto max-w-6xl px-5 pt-32 sm:px-8 sm:pt-40">
+        <div className="max-w-3xl">
+          <p className="text-sm text-foreground/50">Free photo gallery for Telegram</p>
+          <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+            A photo library that lives in your Telegram.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/60 sm:text-xl">
+            Telegram doesn&apos;t cap how much you can store. Telephotos puts your photos in private
+            channels on your own account and gives you a proper gallery to browse them. It&apos;s free.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link
+              href="/login"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition-colors hover:bg-foreground/90"
+            >
+              Get started
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a href="#how" className="text-[15px] text-foreground/70 underline decoration-foreground/25 underline-offset-4 hover:text-foreground">
+              See how it works
+            </a>
+          </div>
+          <p className="mt-4 text-sm text-foreground/40">
+            Log in with your Telegram number. No new password, no card.
+          </p>
         </div>
 
-        <h1
-          className="animate-fade-in text-5xl md:text-7xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.1] mb-8"
-          style={{ animationDelay: "100ms" }}
-        >
-          Unlimited Storage.
-          <br className="max-md:hidden" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400">
-            {" "}Zero Server Fees.
-          </span>
-        </h1>
-
-        <p
-          className="animate-fade-in text-lg md:text-xl text-slate-400 max-w-2xl mb-10 leading-relaxed drop-shadow-sm opacity-0"
-          style={{ animationDelay: "200ms" }}
-        >
-          Your personal free photo storage cloud. Organize your precious memories into beautiful albums and access them anywhere without ever paying server fees again.
-        </p>
-
-        <div
-           className="animate-fade-in-up flex flex-col sm:flex-row items-center gap-4 opacity-0"
-           style={{ animationDelay: "300ms" }}
-        >
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 rounded-full text-white font-bold text-lg transition-all shadow-[0_0_30px_rgba(139,92,246,0.3)] hover:shadow-[0_0_40px_rgba(139,92,246,0.5)] hover:scale-105 active:scale-95 group"
-          >
-            Start Your Gallery
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Link>
-          <a
-            href="#how-it-works"
-            className="flex items-center gap-2 px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full font-semibold text-lg transition-all hover:scale-105 active:scale-95"
-          >
-            <Play className="w-5 h-5 text-slate-300" />
-            Watch Demo
-          </a>
-        </div>
-
-        {/* Hero Image / Mockup */}
-        <div
-           className="animate-fade-in-up mt-20 relative w-full max-w-5xl rounded-2xl overflow-hidden glass-panel border border-white/10 shadow-2xl p-2 opacity-0"
-           style={{ animationDelay: "400ms", animationDuration: "1s" }}
-        >
-           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent z-10"></div>
-           <div className="w-full bg-slate-950/80 rounded-xl overflow-hidden relative border border-white/5">
-             <div className="flex items-center px-4 py-3 bg-slate-900/50 border-b border-white/5">
-               <div className="flex gap-2">
-                 <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
-                 <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
-                 <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-               </div>
-               <div className="mx-auto bg-slate-800/50 text-slate-400 text-xs px-4 py-1.5 rounded-md flex items-center gap-2">
-                 <Lock className="w-3 h-3" />
-                 <span>telephotos.app/dashboard</span>
-               </div>
-             </div>
-             {/* Mock Dashboard Area — local images for zero-latency LCP */}
-             <div className="grid grid-cols-2 md:grid-cols-4 backdrop-blur-md">
-                {[
-                  { src: "/hero/h1.jpg", alt: "Scenic landscape saved in Telephotos unlimited cloud storage" },
-                  { src: "/hero/h2.jpg", alt: "Nature photo backed up to Telegram photo gallery" },
-                  { src: "/hero/h3.jpg", alt: "Waterfall secure photo sharing with Telephotos" },
-                  { src: "/hero/h4.jpg", alt: "Flowers stored in private Telegram cloud" },
-                  { src: "/hero/h5.jpg", alt: "Mountain adventure free photo backup" },
-                  { src: "/hero/h6.jpg", alt: "Misty hills digital memories organized" },
-                  { src: "/hero/h7.jpg", alt: "Lake view alternative to Google Photos storage" },
-                  { src: "/hero/h8.jpg", alt: "Coastal scene saved on free cloud storage" },
-                ].map(({ src, alt }, i) => (
-                  <div key={i} className="aspect-[4/3] sm:aspect-square border border-slate-900/50 overflow-hidden bg-slate-800 relative group">
-                     <Image
-                      src={src}
-                      alt={alt}
-                      fill
-                      sizes="(max-width: 640px) 50vw, 25vw"
-                      priority={i < 4}
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                     />
-                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  </div>
-                ))}
-             </div>
-           </div>
+        <div className="mt-16 sm:mt-20">
+          <HeroGallery />
+          <p className="mt-4 text-center text-sm text-foreground/40">
+            Go ahead: open a photo, or tick a few. This is how the gallery works.
+          </p>
         </div>
       </section>
 
+      {/* Facts */}
+      <section className="mx-auto mt-24 max-w-6xl px-5 sm:mt-32 sm:px-8">
+        <div className="grid gap-10 border-y border-foreground/[0.08] py-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-foreground/[0.08]">
+          {FACTS.map((fact) => (
+            <div key={fact.title} className="md:px-8 md:first:pl-0 md:last:pr-0">
+              <h2 className="text-lg font-semibold tracking-tight">{fact.title}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-foreground/55">{fact.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      {/* Features Bento Grid */}
-      <section id="features" className="py-24 px-6 relative z-10">
-         <div className="max-w-7xl mx-auto">
-           <div className="text-center mb-16 max-w-3xl mx-auto">
-             <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white tracking-tight">Everything you need. <br className="hidden md:block"/> Nothing you don't.</h2>
-             <p className="text-slate-400 text-lg">We took the infinite storage power of Telegram and wrapped it in a drop-dead gorgeous, easy-to-use gallery interface.</p>
-           </div>
-
-           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {BENTO_FEATURES.map((feature, idx) => (
-                <div key={idx} className={`p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group relative overflow-hidden ${feature.colSpan}`}>
-                   <div className={`absolute -right-10 -top-10 w-40 h-40 bg-gradient-to-br ${feature.gradient} opacity-20 blur-3xl group-hover:opacity-40 transition-opacity`}></div>
-                   
-                   <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center shadow-lg mb-6 group-hover:scale-110 transition-transform`}>
-                     <feature.icon className="w-7 h-7 text-white" />
-                   </div>
-                   
-                   <h3 className="text-2xl font-bold text-white mb-3 tracking-tight">{feature.title}</h3>
-                   <p className="text-slate-400 leading-relaxed text-sm lg:text-base">
-                     {feature.description}
-                   </p>
+      {/* How it works */}
+      <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Setting up takes about a minute</h2>
+            <p className="mt-4 text-lg leading-relaxed text-foreground/55">
+              Keep your phone nearby for the login code. That&apos;s the only thing you need.
+            </p>
+          </div>
+          <ol className="space-y-10">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="grid grid-cols-[2.5rem_1fr] gap-4">
+                <span className="grid h-9 w-9 place-items-center rounded-full border border-foreground/15 text-sm text-foreground/60 tabular-nums">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight">{step.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-foreground/55">{step.body}</p>
                 </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Storage math */}
+      <section className="border-y border-foreground/[0.06] bg-panel/40">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Free storage runs out quickly</h2>
+            <p className="mt-4 text-lg leading-relaxed text-foreground/55">
+              A phone photo is usually 3 to 4 MB. A few years of them won&apos;t fit in the free tier of
+              most cloud services. Slide to see where yours would stop.
+            </p>
+            <p className="mt-4 text-[15px] leading-relaxed text-foreground/45">
+              With Telephotos the photos sit in your Telegram account, which has no overall limit. You
+              still have Telegram&apos;s per-file limit of 2 GB, which a photo will never come near.
+            </p>
+          </div>
+          <StorageMath />
+        </div>
+      </section>
+
+      {/* Privacy */}
+      <section id="privacy" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">What we keep, and what we don&apos;t</h2>
+          <p className="mt-4 text-lg leading-relaxed text-foreground/55">
+            The gallery needs a few things from you to work. Here is all of it, without the legal wording.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-foreground/10 p-6 sm:p-8">
+            <h3 className="font-semibold">We keep</h3>
+            <ul className="mt-5 space-y-4">
+              {WE_KEEP.map((item) => (
+                <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-foreground/65">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  {item}
+                </li>
               ))}
-           </div>
-         </div>
-      </section>
-
-      {/* How it Works */}
-      <section id="how-it-works" className="py-24 px-6 bg-slate-900/30 border-y border-white/5">
-         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
-            <div className="flex-1 space-y-8">
-               <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">How it works</h2>
-               <p className="text-lg text-slate-400">Transform your Telegram account into a photo powerhouse in three simple steps. No credit card required, ever.</p>
-               
-               <div className="space-y-6">
-                 {[
-                   { title: "Connect Telegram", desc: "Log in securely using your phone number. We strictly use the official API and do not store your data independently." },
-                   { title: "Select or Create a Channel", desc: "Pick an existing private channel or create a new one to act as your gallery folder." },
-                   { title: "Upload & Browse effortlessly", desc: "Drag and drop photos via our beautiful interface. They instantly sync back to Telegram and your gallery dashboard." }
-                 ].map((step, idx) => (
-                   <div key={idx} className="flex gap-4 group">
-                      <div className="flex flex-col items-center">
-                         <div className="w-10 h-10 rounded-full bg-violet-500/20 border border-violet-500/40 text-violet-400 font-bold flex items-center justify-center shrink-0 group-hover:bg-violet-500 group-hover:text-white transition-colors">
-                           {idx + 1}
-                         </div>
-                         {idx !== 2 && <div className="w-[1px] h-full bg-white/10 mt-2"></div>}
-                      </div>
-                      <div className="pb-6">
-                         <h3 className="text-xl font-bold text-slate-200 mb-2">{step.title}</h3>
-                         <p className="text-slate-400 text-sm leading-relaxed">{step.desc}</p>
-                      </div>
-                   </div>
-                 ))}
-               </div>
-
-                <Link
-                  href="/dashboard"
-                  className="mt-4 inline-block px-6 py-3 bg-white text-slate-900 rounded-full font-bold hover:scale-105 active:scale-95 transition-transform"
-                >
-                  Create your first gallery
-                </Link>
-            </div>
-
-            <div className="flex-1 w-full relative">
-               <div className="absolute inset-0 bg-gradient-to-tr from-violet-600/30 to-cyan-600/30 blur-[100px] rounded-full"></div>
-               <div className="relative bg-slate-900 border border-white/10 rounded-[2rem] p-4 shadow-2xl glass-panel">
-                  <div className="rounded-[1.5rem] bg-slate-950 overflow-hidden relative">
-                     {/* Mocked UI for "How it works" */}
-                     <div className="p-6 border-b border-white/5 flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                           <div className="w-10 h-10 bg-violet-500/20 rounded-xl flex items-center justify-center">
-                              <ImagePlus className="w-5 h-5 text-violet-400" />
-                           </div>
-                           <div>
-                              <div className="text-sm font-bold text-white">Upload Photos</div>
-                              <div className="text-xs text-slate-400">Drop files anywhere</div>
-                           </div>
-                        </div>
-                        <div className="flex gap-1">
-                           <div className="w-2 h-2 rounded-full bg-green-400/80 animate-pulse"></div>
-                           <div className="text-xs text-green-400 font-medium">Syncing</div>
-                        </div>
-                     </div>
-                     <div className="p-4 grid grid-cols-3 gap-2 opacity-50">
-                        {[1,2,3,4,5,6].map(i => (
-                           <div key={i} className="aspect-square bg-slate-800 rounded-lg"></div>
-                        ))}
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </section>
-
-
-      {/* FAQ Section */}
-      <section id="faq" className="py-24 px-6 relative z-10">
-         <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-16">
-               <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight mb-4">Frequently Asked Questions</h2>
-               <p className="text-lg text-slate-400">Everything you need to know about Telephotos and how we secure your data.</p>
-            </div>
-            
-            <div className="space-y-6">
-              {[
-                { 
-                  q: "Is Telephotos really free?",
-                  a: "Yes. By leveraging the official Telegram API, we use your existing Telegram cloud storage. Telegram provides unlimited storage for free, and our gallery interface simply reads it for you."
-                },
-                {
-                  q: "Can you see my photos?",
-                  a: "Nobody at Telephotos looks through your photos, and we never keep permanent copies. Your originals are stored in your own Telegram channels. Uploads pass through our server on the way to Telegram and are deleted right after, and preview thumbnails are cached for about an hour. Our servers hold your Telegram login session, which you can revoke anytime from Telegram → Settings → Devices."
-                },
-                {
-                  q: "Are my files compressed?",
-                  a: "Telegram does offer compression for fast chat sharing, but if you upload files as documents, they remain fully uncompressed. Telephotos supports highest-quality media streaming directly to your browser."
-                },
-                {
-                  q: "What happens if I stop using Telephotos?",
-                  a: "You lose absolutely nothing. Because all your photos are securely uploaded to your private Telegram Channels or Saved Messages, you can easily view, download, or delete them inside the official Telegram app at any time."
-                }
-              ].map((faq, idx) => (
-                <FAQItem key={idx} faq={faq} />
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-foreground/10 p-6 sm:p-8">
+            <h3 className="font-semibold">We don&apos;t</h3>
+            <ul className="mt-5 space-y-4">
+              {WE_DONT.map((item) => (
+                <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-foreground/65">
+                  <Minus className="mt-1 h-4 w-4 shrink-0 text-foreground/40" aria-hidden="true" />
+                  {item}
+                </li>
               ))}
-            </div>
-         </div>
+            </ul>
+          </div>
+        </div>
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+          <Link href="/privacy" className="text-foreground/80 underline decoration-foreground/25 underline-offset-4 hover:text-foreground">
+            Read the privacy policy
+          </Link>
+          <Link href="/delete-account" className="text-foreground/80 underline decoration-foreground/25 underline-offset-4 hover:text-foreground">
+            How to delete your data
+          </Link>
+        </div>
       </section>
 
+      {/* Limits */}
+      <section id="limits" className="mx-auto max-w-6xl scroll-mt-24 px-5 sm:px-8">
+        <div className="grid gap-10 rounded-3xl bg-panel p-8 sm:p-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Before you start</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-foreground/55">
+              Telephotos is young. Here&apos;s what it can&apos;t do yet, so there are no surprises.
+            </p>
+          </div>
+          <ul className="space-y-3.5">
+            {LIMITS.map((item) => (
+              <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-foreground/70">
+                <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-foreground/40" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
+      {/* FAQ */}
+      <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Questions people ask</h2>
+        <div className="mt-8 border-t border-foreground/[0.08]">
+          {FAQS.map((faq) => (
+            <FAQItem key={faq.q} faq={faq} />
+          ))}
+        </div>
+        <p className="mt-8 text-[15px] text-foreground/55">
+          Something else?{" "}
+          <Link href="/faq" className="text-foreground/80 underline decoration-foreground/25 underline-offset-4 hover:text-foreground">
+            More answers
+          </Link>{" "}
+          or{" "}
+          <Link href="/contact" className="text-foreground/80 underline decoration-foreground/25 underline-offset-4 hover:text-foreground">
+            send us an email
+          </Link>
+          .
+        </p>
+      </section>
 
-      {/* Footer CTA */}
-      <section className="py-32 px-6 relative overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">Ready to ditch iCloud limits?</h2>
-          <p className="text-xl text-slate-400 mb-10 max-w-2xl mx-auto">
-            Join Telephotos today and reclaim your storage space using the secure infrastructure of Telegram.
+      {/* Closing */}
+      <section className="mx-auto max-w-6xl px-5 pb-28 sm:px-8">
+        <div className="rounded-3xl border border-foreground/10 px-6 py-16 text-center sm:px-12">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Start with one album</h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-foreground/55">
+            Log in, make a channel, drop in a few photos. If it&apos;s not for you, end the session in
+            Telegram and that&apos;s it.
           </p>
           <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 rounded-full text-white font-bold text-xl transition-all shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:shadow-[0_0_50px_rgba(6,182,212,0.5)] hover:scale-105 active:scale-95"
-            >
-              Start for Free
-              <Rocket className="w-6 h-6" />
+            href="/login"
+            className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition-colors hover:bg-foreground/90"
+          >
+            Get started
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </section>
-
-      {/* Footer Links */}
-      <PublicFooter />
-    </div>
+    </PublicPage>
   );
 }

@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Review the Terms of Service for using Telephotos, the unlimited telegram-based cloud photo gallery.',
+  description: 'The terms for using Telephotos, the free photo gallery that stores your photos in your own Telegram channels.',
   openGraph: {
     images: [{ url: '/api/og?title=Terms%20of%20Service', width: 1200, height: 630, alt: 'Terms of Service' }],
     title: 'Terms of Service',
-    description: 'Review the Terms of Service for using Telephotos, the unlimited telegram-based cloud photo gallery.',
+    description: 'The terms for using Telephotos, the free photo gallery that stores your photos in your own Telegram channels.',
     url: 'https://telephotos.app/terms',
   },
   twitter: {

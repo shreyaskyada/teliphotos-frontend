@@ -15,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", priority: 0.6, changeFreq: "yearly" as const },
     { path: "/privacy", priority: 0.4, changeFreq: "yearly" as const },
     { path: "/terms", priority: 0.4, changeFreq: "yearly" as const },
+    { path: "/cookies", priority: 0.3, changeFreq: "yearly" as const },
+    { path: "/delete-account", priority: 0.3, changeFreq: "yearly" as const },
   ];
 
   let blogSlugs: string[] = [];

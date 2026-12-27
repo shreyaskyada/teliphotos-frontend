@@ -1,10 +1,10 @@
 "use client";
 
 import { Skeleton } from "@telephotos/ui";
-import { CONFIG } from "@telephotos/utils/config";
 import { Check, Grid2x2, Grid3x3, ImagePlus, Square, Trash2, Upload, X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import AdBanner300x250 from "../../components/AdBanner300x250";
+import { useAdsAllowed } from "../../components/Consent";
 import { AdBanner728x90 } from "../../components/AdBanner728x90";
 import { useUpload } from "../../components/Layout/GlobalDropzone/UploadContext";
 import MediaViewer from "../../components/MediaViewer/MediaViewer";
@@ -86,6 +86,7 @@ const ChannelContent = () => {
 
   const { containerRef, containerWidth } = useContainerWidth();
   const { openFilePicker } = useUpload();
+  const adsAllowed = useAdsAllowed();
   const [isScrolled, setIsScrolled] = useState(false);
 
   // The grid's scroll container (also measured for width)
@@ -205,7 +206,7 @@ const ChannelContent = () => {
         rowCount++;
 
         // After every N-th row, reserve space for an ad (no gaps when ads are off)
-        if (CONFIG.ADS_ENABLED && rowCount % AD_EVERY_N_ROWS === 0) {
+        if (adsAllowed && rowCount % AD_EVERY_N_ROWS === 0) {
           ads.push({ top: currentTop, height: adHeight });
           currentTop += adHeight;
         }
@@ -218,7 +219,7 @@ const ChannelContent = () => {
       adPositions: ads,
       totalHeight: currentTop,
     };
-  }, [dayGroups, containerWidth, targetRowHeight, spacing, isCompact, dayHeaderHeight]);
+  }, [dayGroups, containerWidth, targetRowHeight, spacing, isCompact, dayHeaderHeight, adsAllowed]);
 
   // Changing thumbnail size re-flows the grid; keep the photo at the top of the view in place
   const scrollAnchor = useRef<{ messageId: string; offset: number } | null>(null);
