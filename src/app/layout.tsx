@@ -90,7 +90,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark scrollbar-thin ${outfit.variable}`}>
+    <html lang="en" className={`dark scrollbar-thin ${outfit.variable}`} data-scroll-behavior="smooth">
       <head>
         {/* Preconnect hints for any remaining external resources */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />

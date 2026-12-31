@@ -1,37 +1,50 @@
 import { FAQItem } from "@telephotos/components/FAQItem";
+import { NoCapVisual, OriginalVisual, TelegramVisual } from "@telephotos/components/Landing/FactVisuals";
 import { HeroGallery } from "@telephotos/components/Landing/HeroGallery";
+import { PhotoFan } from "@telephotos/components/Landing/PhotoFan";
+import { ChannelVisual, LoginVisual, UploadVisual } from "@telephotos/components/Landing/StepVisuals";
 import { StorageMath } from "@telephotos/components/Landing/StorageMath";
+import { UploadPath } from "@telephotos/components/Landing/UploadPath";
 import { PublicPage } from "@telephotos/components/PublicPage";
-import { ArrowRight, Check, Minus } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Minus } from "lucide-react";
 import Link from "next/link";
+import type { ComponentType, CSSProperties } from "react";
 
-const FACTS = [
+type Block = { title: string; body: string; Visual: ComponentType };
+
+const FACTS: Block[] = [
   {
     title: "No storage cap",
     body: "Telegram doesn't limit how much you keep. Single files can be up to 2 GB, or 4 GB with Telegram Premium.",
+    Visual: NoCapVisual,
   },
   {
     title: "Originals, untouched",
     body: "Every upload is saved as the original file, plus a smaller copy so it looks right in a Telegram chat.",
+    Visual: OriginalVisual,
   },
   {
     title: "Also in your Telegram app",
     body: "Each album is a private channel on your own account. Open Telegram on any device and the photos are there.",
+    Visual: TelegramVisual,
   },
 ];
 
-const STEPS = [
+const STEPS: Block[] = [
   {
     title: "Log in with Telegram",
     body: "Type your phone number, then the code Telegram sends you. Telephotos then shows up in Telegram under Settings → Devices, where you can end it whenever you like.",
+    Visual: LoginVisual,
   },
   {
     title: "Create a channel",
     body: "A channel is an album. Telephotos creates it as a private channel on your account, so only you can see it. Make one per trip, per person, or one for everything.",
+    Visual: ChannelVisual,
   },
   {
     title: "Drop your photos in",
     body: "Drag photos anywhere onto the page, or press Upload. JPEG, PNG, GIF and WebP all work. They appear in your gallery grouped by the day you added them.",
+    Visual: UploadVisual,
   },
 ];
 
@@ -49,11 +62,11 @@ const WE_DONT = [
 ];
 
 const LIMITS = [
-  "Photos only for now. Video uploads aren't supported yet.",
-  "No automatic phone backup yet. You upload from a browser, on your phone or your computer.",
-  "No search or face grouping yet.",
-  "Accounts with a Telegram two-step verification password can't log in yet.",
-  "Very large or very long images can't be uploaded, because of Telegram's own photo limits.",
+  { tag: "Not yet", text: "Photos only for now. Video uploads aren't supported yet." },
+  { tag: "Not yet", text: "No automatic phone backup yet. You upload from a browser, on your phone or your computer." },
+  { tag: "Not yet", text: "No search or face grouping yet." },
+  { tag: "Not yet", text: "Accounts with a Telegram two-step verification password can't log in yet." },
+  { tag: "Limit", text: "Very large or very long images can't be uploaded, because of Telegram's own photo limits." },
 ];
 
 const FAQS = [
@@ -86,6 +99,27 @@ const FAQS = [
     a: "No. It's an independent app that uses Telegram's public API.",
   },
 ];
+
+const primaryButton =
+  "group/cta inline-flex h-12 items-center gap-2 rounded-full bg-foreground pl-6 pr-5 text-[15px] font-medium text-background transition-[background-color,transform] duration-200 hover:bg-foreground/90 active:scale-[0.98]";
+const secondaryButton =
+  "inline-flex h-12 items-center gap-2 rounded-full border border-foreground/15 px-5 text-[15px] text-foreground/85 transition-colors duration-200 hover:border-foreground/30 hover:bg-foreground/[0.04] hover:text-foreground";
+const textLink =
+  "text-foreground/85 underline decoration-foreground/25 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/60";
+const eyebrow = "text-sm font-medium text-foreground/50";
+const h2 = "text-balance text-[clamp(2rem,4.4vw,3.25rem)] font-medium leading-[1.04] tracking-[-0.035em]";
+const lead = "text-lg leading-relaxed text-foreground/60";
+
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
+
+function GetStarted({ className = "" }: { className?: string }) {
+  return (
+    <Link href="/login" className={`${primaryButton} ${className}`}>
+      Get started
+      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" aria-hidden="true" />
+    </Link>
+  );
+}
 
 export default function LandingPage() {
   return (
@@ -123,133 +157,167 @@ export default function LandingPage() {
       />
 
       {/* Hero */}
-      <section className="mx-auto max-w-6xl px-5 pt-32 sm:px-8 sm:pt-40">
-        <div className="max-w-3xl">
-          <p className="text-sm text-foreground/50">Free photo gallery for Telegram</p>
-          <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+      <section className="relative overflow-x-clip pb-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(ellipse_55%_60%_at_50%_0%,hsl(var(--foreground)/0.07),transparent)]"
+        />
+        <div className="relative mx-auto max-w-6xl px-5 pt-28 sm:px-8 sm:pt-40">
+          <p className="rise inline-flex h-8 items-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.03] pl-2.5 pr-3.5 text-[13px] text-foreground/70">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+            Free photo gallery for Telegram
+          </p>
+          <h1
+            className="rise mt-6 max-w-5xl text-balance text-[clamp(2.65rem,6.6vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.045em]"
+            style={delay(40)}
+          >
             A photo library that lives in your Telegram.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/60 sm:text-xl">
-            Telegram doesn&apos;t cap how much you can store. Telephotos puts your photos in private
-            channels on your own account and gives you a proper gallery to browse them. It&apos;s free.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link
-              href="/login"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition-colors hover:bg-foreground/90"
-            >
-              Get started
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a href="#how" className="text-[15px] text-foreground/70 underline decoration-foreground/25 underline-offset-4 hover:text-foreground">
-              See how it works
-            </a>
-          </div>
-          <p className="mt-4 text-sm text-foreground/40">
-            Log in with your Telegram number. No new password, no card.
-          </p>
-        </div>
 
-        <div className="mt-16 sm:mt-20">
-          <HeroGallery />
-          <p className="mt-4 text-center text-sm text-foreground/40">
-            Go ahead: open a photo, or tick a few. This is how the gallery works.
-          </p>
+          <div className="mt-8 flex flex-col gap-8 lg:mt-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <p className="rise max-w-xl text-lg leading-relaxed text-foreground/60 sm:text-xl" style={delay(120)}>
+              Telegram doesn&apos;t cap how much you can store. Telephotos puts your photos in private
+              channels on your own account and gives you a proper gallery to browse them. It&apos;s free.
+            </p>
+            <div className="rise shrink-0" style={delay(200)}>
+              <div className="flex flex-wrap items-center gap-3">
+                <GetStarted />
+                <a href="#how" className={secondaryButton}>
+                  See how it works
+                  <ArrowDown className="h-4 w-4 text-foreground/50" aria-hidden="true" />
+                </a>
+              </div>
+              <p className="mt-3.5 text-sm text-foreground/50">
+                Log in with your Telegram number. No new password, no card.
+              </p>
+            </div>
+          </div>
+
+          <div className="rise mt-14 sm:mt-20" style={delay(300)}>
+            <HeroGallery />
+          </div>
         </div>
       </section>
 
       {/* Facts */}
-      <section className="mx-auto mt-24 max-w-6xl px-5 sm:mt-32 sm:px-8">
-        <div className="grid gap-10 border-y border-foreground/[0.08] py-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-foreground/[0.08]">
-          {FACTS.map((fact) => (
-            <div key={fact.title} className="md:px-8 md:first:pl-0 md:last:pr-0">
-              <h2 className="text-lg font-semibold tracking-tight">{fact.title}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-foreground/55">{fact.body}</p>
-            </div>
+      <section aria-labelledby="facts-title" className="mx-auto mt-24 max-w-6xl px-5 sm:mt-32 sm:px-8">
+        <h2 id="facts-title" className="sr-only">
+          Why Telephotos
+        </h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {FACTS.map(({ title, body, Visual }) => (
+            <article
+              key={title}
+              className="reveal flex flex-col overflow-hidden rounded-[28px] border border-foreground/[0.07] bg-panel"
+            >
+              <div className="relative flex h-[272px] justify-center overflow-hidden bg-gradient-to-b from-foreground/[0.035] to-transparent px-6 [&>*]:self-center">
+                <Visual />
+              </div>
+              <div className="px-7 pb-8 pt-1">
+                <h3 className="text-xl font-medium tracking-tight">{title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-foreground/60">{body}</p>
+              </div>
+            </article>
           ))}
         </div>
       </section>
 
       {/* How it works */}
-      <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Setting up takes about a minute</h2>
-            <p className="mt-4 text-lg leading-relaxed text-foreground/55">
-              Keep your phone nearby for the login code. That&apos;s the only thing you need.
-            </p>
+      <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-28 sm:px-8 sm:py-36">
+        <div className="reveal flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+          <div className="max-w-2xl">
+            <p className={eyebrow}>How it works</p>
+            <h2 className={`${h2} mt-3`}>Setting up takes about a minute</h2>
           </div>
-          <ol className="space-y-10">
-            {STEPS.map((step, i) => (
-              <li key={step.title} className="grid grid-cols-[2.5rem_1fr] gap-4">
-                <span className="grid h-9 w-9 place-items-center rounded-full border border-foreground/15 text-sm text-foreground/60 tabular-nums">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold tracking-tight">{step.title}</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-foreground/55">{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <p className={`${lead} max-w-sm`}>
+            Keep your phone nearby for the login code. That&apos;s the only thing you need.
+          </p>
         </div>
+        <ol className="mt-14 grid gap-x-4 gap-y-12 md:grid-cols-3">
+          {STEPS.map(({ title, body, Visual }, i) => (
+            <li key={title} className="reveal flex flex-col">
+              <div className="grid h-[272px] place-items-center rounded-[28px] border border-foreground/[0.07] bg-panel px-6">
+                <Visual />
+              </div>
+              <div className="px-1 pt-6">
+                <p className="text-sm text-foreground/50 tabular-nums">Step {i + 1}</p>
+                <h3 className="mt-1.5 text-xl font-medium tracking-tight">{title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-foreground/60">{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Storage math */}
       <section className="border-y border-foreground/[0.06] bg-panel/40">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Free storage runs out quickly</h2>
-            <p className="mt-4 text-lg leading-relaxed text-foreground/55">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          <div className="reveal">
+            <p className={eyebrow}>Storage</p>
+            <h2 className={`${h2} mt-3`}>Free storage runs out quickly</h2>
+            <p className={`${lead} mt-5`}>
               A phone photo is usually 3 to 4 MB. A few years of them won&apos;t fit in the free tier of
               most cloud services. Slide to see where yours would stop.
             </p>
-            <p className="mt-4 text-[15px] leading-relaxed text-foreground/45">
+            <p className="mt-4 text-[15px] leading-relaxed text-foreground/50">
               With Telephotos the photos sit in your Telegram account, which has no overall limit. You
               still have Telegram&apos;s per-file limit of 2 GB, which a photo will never come near.
             </p>
           </div>
-          <StorageMath />
+          <div className="reveal">
+            <StorageMath />
+          </div>
         </div>
       </section>
 
       {/* Privacy */}
-      <section id="privacy" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">What we keep, and what we don&apos;t</h2>
-          <p className="mt-4 text-lg leading-relaxed text-foreground/55">
+      <section id="privacy" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-28 sm:px-8 sm:py-36">
+        <div className="reveal max-w-2xl">
+          <p className={eyebrow}>Privacy</p>
+          <h2 className={`${h2} mt-3`}>What we keep, and what we don&apos;t</h2>
+          <p className={`${lead} mt-5`}>
             The gallery needs a few things from you to work. Here is all of it, without the legal wording.
           </p>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-foreground/10 p-6 sm:p-8">
-            <h3 className="font-semibold">We keep</h3>
-            <ul className="mt-5 space-y-4">
+
+        <div className="reveal mt-12">
+          <UploadPath />
+        </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="reveal rounded-[28px] border border-foreground/[0.07] bg-panel p-7 sm:p-9">
+            <h3 className="text-lg font-medium">We keep</h3>
+            <ul className="mt-6 space-y-4">
               {WE_KEEP.map((item) => (
-                <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-foreground/65">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <li key={item} className="flex gap-3.5 text-[15px] leading-relaxed text-foreground/70">
+                  <span className="mt-[3px] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary/15">
+                    <Check className="h-3 w-3 text-primary" strokeWidth={3} aria-hidden="true" />
+                  </span>
                   {item}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-foreground/10 p-6 sm:p-8">
-            <h3 className="font-semibold">We don&apos;t</h3>
-            <ul className="mt-5 space-y-4">
+          <div className="reveal rounded-[28px] border border-foreground/[0.07] bg-panel p-7 sm:p-9">
+            <h3 className="text-lg font-medium">We don&apos;t</h3>
+            <ul className="mt-6 space-y-4">
               {WE_DONT.map((item) => (
-                <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-foreground/65">
-                  <Minus className="mt-1 h-4 w-4 shrink-0 text-foreground/40" aria-hidden="true" />
+                <li key={item} className="flex gap-3.5 text-[15px] leading-relaxed text-foreground/70">
+                  <span className="mt-[3px] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-foreground/[0.08]">
+                    <Minus className="h-3 w-3 text-foreground/60" strokeWidth={3} aria-hidden="true" />
+                  </span>
                   {item}
                 </li>
               ))}
             </ul>
           </div>
         </div>
+
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-          <Link href="/privacy" className="text-foreground/80 underline decoration-foreground/25 underline-offset-4 hover:text-foreground">
+          <Link href="/privacy" className={textLink}>
             Read the privacy policy
           </Link>
-          <Link href="/delete-account" className="text-foreground/80 underline decoration-foreground/25 underline-offset-4 hover:text-foreground">
+          <Link href="/delete-account" className={textLink}>
             How to delete your data
           </Link>
         </div>
@@ -257,18 +325,20 @@ export default function LandingPage() {
 
       {/* Limits */}
       <section id="limits" className="mx-auto max-w-6xl scroll-mt-24 px-5 sm:px-8">
-        <div className="grid gap-10 rounded-3xl bg-panel p-8 sm:p-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+        <div className="reveal grid gap-8 rounded-[32px] border border-foreground/[0.07] bg-panel p-7 sm:p-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Before you start</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-foreground/55">
+            <h2 className="text-[clamp(1.6rem,3vw,2.25rem)] font-medium tracking-[-0.03em]">Before you start</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-foreground/60">
               Telephotos is young. Here&apos;s what it can&apos;t do yet, so there are no surprises.
             </p>
           </div>
-          <ul className="space-y-3.5">
+          <ul className="-my-4 divide-y divide-foreground/[0.07]">
             {LIMITS.map((item) => (
-              <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-foreground/70">
-                <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-foreground/40" aria-hidden="true" />
-                {item}
+              <li key={item.text} className="flex items-start gap-4 py-4">
+                <span className="mt-px inline-flex h-6 w-[68px] shrink-0 items-center justify-center rounded-full border border-foreground/10 text-[11px] text-foreground/60">
+                  {item.tag}
+                </span>
+                <span className="text-[15px] leading-relaxed text-foreground/75">{item.text}</span>
               </li>
             ))}
           </ul>
@@ -276,41 +346,45 @@ export default function LandingPage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Questions people ask</h2>
-        <div className="mt-8 border-t border-foreground/[0.08]">
-          {FAQS.map((faq) => (
-            <FAQItem key={faq.q} faq={faq} />
-          ))}
+      <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-28 sm:px-8 sm:py-36">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className={eyebrow}>FAQ</p>
+            <h2 className={`${h2} mt-3`}>Questions people ask</h2>
+            <p className="mt-5 text-[15px] leading-relaxed text-foreground/60">
+              Something else?{" "}
+              <Link href="/faq" className={textLink}>
+                More answers
+              </Link>{" "}
+              or{" "}
+              <Link href="/contact" className={textLink}>
+                send us an email
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="border-t border-foreground/[0.08]">
+            {FAQS.map((faq) => (
+              <FAQItem key={faq.q} faq={faq} />
+            ))}
+          </div>
         </div>
-        <p className="mt-8 text-[15px] text-foreground/55">
-          Something else?{" "}
-          <Link href="/faq" className="text-foreground/80 underline decoration-foreground/25 underline-offset-4 hover:text-foreground">
-            More answers
-          </Link>{" "}
-          or{" "}
-          <Link href="/contact" className="text-foreground/80 underline decoration-foreground/25 underline-offset-4 hover:text-foreground">
-            send us an email
-          </Link>
-          .
-        </p>
       </section>
 
       {/* Closing */}
       <section className="mx-auto max-w-6xl px-5 pb-28 sm:px-8">
-        <div className="rounded-3xl border border-foreground/10 px-6 py-16 text-center sm:px-12">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Start with one album</h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-foreground/55">
+        <div className="reveal group relative isolate overflow-hidden rounded-[32px] border border-foreground/[0.08] bg-panel px-6 pb-16 pt-14 text-center sm:px-12 sm:pt-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_50%_55%_at_50%_0%,hsl(var(--foreground)/0.07),transparent)]"
+          />
+          <PhotoFan />
+          <h2 className={`${h2} mt-10`}>Start with one album</h2>
+          <p className={`${lead} mx-auto mt-4 max-w-xl`}>
             Log in, make a channel, drop in a few photos. If it&apos;s not for you, end the session in
             Telegram and that&apos;s it.
           </p>
-          <Link
-            href="/login"
-            className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition-colors hover:bg-foreground/90"
-          >
-            Get started
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <GetStarted className="mt-9" />
         </div>
       </section>
     </PublicPage>
