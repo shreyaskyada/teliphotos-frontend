@@ -4,9 +4,15 @@ import { PublicNavbar } from "./PublicNavbar";
 /** Navbar + footer frame shared by the marketing and legal pages. */
 export function PublicPage({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-shell text-foreground">
+    <div className="min-h-screen bg-shell text-foreground" data-smooth-scroll>
+      <a
+        href="#main"
+        className="sr-only z-[60] rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
+      >
+        Skip to content
+      </a>
       <PublicNavbar />
-      <main>{children}</main>
+      <main id="main">{children}</main>
       <PublicFooter />
     </div>
   );
